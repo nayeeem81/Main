@@ -1,2 +1,0 @@
-﻿$("#simpleSearch").show();
-
