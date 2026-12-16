@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>dotnet-OutboxEmailSender.WorkerService-8e413408-505c-4e19-95bc-0c11a1eb698e</UserSecretsId>
+    <AssemblyTitle>OutboxEmailSender.WorkerService</AssemblyTitle>
   </PropertyGroup>
 
   <ItemGroup>
@@ -15,6 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Main.Infrastructure\Main.Infrastructure.csproj" />
+    <ProjectReference Include="..\Main.Common\Lib.Store.Common.csproj" />
+    <ProjectReference Include="..\Main.Infrastructure\Lib.Store.Data.Infrastructure.csproj" />
   </ItemGroup>
 </Project>

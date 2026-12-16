@@ -1,5 +1,6 @@
 using Main.Common.Models;
 using Main.Infrastructure;
+using Main.Infrastructure.DatabaseContext;
 using Main.Services;
 using Main.WebAppCore.DependentServices;
 using Main.WebAppCore.Middlewares;
@@ -16,12 +17,13 @@ builder.Services.AddSingleton<Microsoft.AspNetCore.Mvc.Infrastructure.IActionCon
 // Existing configuration...
 _ = builder.Services.AddControllersWithViews ();
 
-
-// Ensure Kestrel hooks into your appsettings.json "Kestrel" section
-_ = builder.WebHost.ConfigureKestrel ((context,options) =>
+if ( Environment.GetEnvironmentVariable ("DOTNET_RUNNING_IN_CONTAINER") != "true" )
 {
-    _ = options.Configure (context.Configuration.GetSection ("Kestrel"));
-});
+    _ = builder.WebHost.ConfigureKestrel ((context,options) =>
+    {
+        _ = options.Configure (context.Configuration.GetSection ("Kestrel"));
+    });
+}
 
 // Corrected syntax using .Get<T>()
 AppSettings.Current = builder.Configuration.GetSection ("MyAppSettings").Get<ConfigurationSettings> ()!;
@@ -74,6 +76,8 @@ _ = builder.Services.AddOutputCache ();
 
 var app = builder.Build();
 
+await DatabaseInitializer.InitializeAndSeedAsync (app.Services);
+
 var forwardedHeadersOptions = new ForwardedHeadersOptions
 {
     ForwardedHeaders =
@@ -110,7 +114,12 @@ else
 
 // Error handling must sit at the absolute top to catch failures down the line
 _ = app.UseStatusCodePages ();
-_ = app.UseHttpsRedirection ();
+
+if ( Environment.GetEnvironmentVariable ("DOTNET_RUNNING_IN_CONTAINER") != "true" )
+{
+    _ = app.UseHttpsRedirection ();
+}
+
 
 // Global CORS policy (Must be evaluated BEFORE static files and routing)
 _ = app.UseCors ();

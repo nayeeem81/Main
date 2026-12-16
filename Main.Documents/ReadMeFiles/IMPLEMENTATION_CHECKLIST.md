@@ -117,10 +117,10 @@ Verify:
 ### Check Dependencies
 Verify all projects build:
 ```bash
-dotnet build Main.Model/Main.Model.csproj
-dotnet build Main.Common/Main.Common.csproj
-dotnet build Main.Infrastructure/Main.Infrastructure.csproj
-dotnet build Main.WebAppCore/Main.WebAppCore.csproj
+dotnet build Main.Model/Lib.Store.DomainModel.csproj
+dotnet build Main.Common/Lib.Store.Common.csproj
+dotnet build Main.Infrastructure/Lib.Store.Data.Infrastructure.csproj
+dotnet build Main.WebAppCore/WebApp.SaasStore.csproj
 ```
 
 ---

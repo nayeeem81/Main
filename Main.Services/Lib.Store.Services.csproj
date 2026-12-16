@@ -29,10 +29,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Main.Common\Main.Common.csproj" />
-    <ProjectReference Include="..\Main.Infrastructure\Main.Infrastructure.csproj" />
-    <ProjectReference Include="..\Main.Model\Main.Model.csproj" />
-    <ProjectReference Include="..\ResourceLibrary\ResourceLibrary.csproj" />
+    <ProjectReference Include="..\Main.Common\Lib.Store.Common.csproj" />
+    <ProjectReference Include="..\Main.Infrastructure\Lib.Store.Data.Infrastructure.csproj" />
+    <ProjectReference Include="..\Main.Model\Lib.Store.DomainModel.csproj" />
+    <ProjectReference Include="..\ResourceLibrary\Lib.Store.ResourceLibrary.csproj" />
   </ItemGroup>
 
 </Project>

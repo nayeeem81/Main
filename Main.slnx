@@ -1,5 +1,13 @@
 <Solution>
-  <Folder Name="/Docs/">
+  <Folder Name="/dockerdeploy/">
+    <File Path=".dockerignore" />
+    <File Path=".env" />
+    <File Path="docker-compose.yml" />
+    <File Path="Dockerfile" />
+    <File Path="Dockerfile.logging" />
+    <File Path="Dockerfile.worker" />
+  </Folder>
+  <Folder Name="/documents/">
     <File Path="Docs/CONTRIBUTING.md" />
     <File Path="Docs/DEPLOYMENT_GUIDE.md" />
     <File Path="Docs/EXCEPTION_HANDLING_GUIDE.md" />
@@ -8,9 +16,13 @@
     <File Path="Docs/LICENSE.txt" />
     <File Path="Docs/QUICK_REFERENCE.md" />
     <File Path="Docs/README.md" />
+    <File Path="Docs/README.md.bak" />
     <File Path="Docs/SECURITY.md" />
     <File Path="website/index.html" />
     <File Path="website/site.css" />
+  </Folder>
+  <Folder Name="/nginx/">
+    <File Path="nginx/nginx.conf" />
   </Folder>
   <Folder Name="/Research/">
     <File Path="Cokkies to secure an application.txt" />
@@ -115,16 +127,19 @@
     <File Path="index.html" />
     <File Path="site.css" />
   </Folder>
-  <Project Path="Main.Common/Main.Common.csproj" Id="9ec1bd43-fe89-42bc-b5eb-2cc7212b86ce" />
-  <Project Path="Main.Documents/Main.Documents.csproj" Id="0f43212a-a987-4566-b7cb-6616d210aff0" />
-  <Project Path="Main.Infrastructure/Main.Infrastructure.csproj" Id="58cc4f58-1b5c-48a1-a7fc-c07e576d1ebf" />
-  <Project Path="Main.Model/Main.Model.csproj" Id="c366b620-f6f5-44ea-8d8d-6c2b55a106ec" />
-  <Project Path="Main.Services/Main.Services.csproj" Id="b83813b5-592d-4e09-914b-5b7dcd750f51" />
-  <Project Path="Main.WebAppCore/Main.WebAppCore.csproj">
-    <BuildDependency Project="Main.Common/Main.Common.csproj" />
-    <BuildDependency Project="Main.Model/Main.Model.csproj" />
+  <Project Path="../python-provisioner/python-provisioner/WorkerService.Store.CertProvisioner.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="871a327f-ec46-4799-b0a8-df7be9ee2ed2">
+    <Build Project="false" />
   </Project>
-  <Project Path="MyDevelopers.Logging.Api/MyDevelopers.Logging.Api.csproj" Id="4656e5d8-ea10-4a9d-8361-95b5744ecb91" />
-  <Project Path="OutboxEmailSender.WorkerService/OutboxEmailSender.WorkerService.csproj" Id="5978aa5d-bf3d-4d8e-85f5-36094e3db9ee" />
-  <Project Path="ResourceLibrary/ResourceLibrary.csproj" Id="4c814463-ebb6-41cf-b094-8467255e7a55" />
+  <Project Path="Main.Common/Lib.Store.Common.csproj" Id="9ec1bd43-fe89-42bc-b5eb-2cc7212b86ce" />
+  <Project Path="Main.Documents/Help.Documents.csproj" Id="0f43212a-a987-4566-b7cb-6616d210aff0" />
+  <Project Path="Main.Infrastructure/Lib.Store.Data.Infrastructure.csproj" Id="58cc4f58-1b5c-48a1-a7fc-c07e576d1ebf" />
+  <Project Path="Main.Model/Lib.Store.DomainModel.csproj" Id="c366b620-f6f5-44ea-8d8d-6c2b55a106ec" />
+  <Project Path="Main.Services/Lib.Store.Services.csproj" Id="b83813b5-592d-4e09-914b-5b7dcd750f51" />
+  <Project Path="Main.WebAppCore/WebApp.SaasStore.csproj">
+    <BuildDependency Project="Main.Common/Lib.Store.Common.csproj" />
+    <BuildDependency Project="Main.Model/Lib.Store.DomainModel.csproj" />
+  </Project>
+  <Project Path="MyDevelopers.Logging.Api/WorkerService.Store.Logging.csproj" Id="4656e5d8-ea10-4a9d-8361-95b5744ecb91" />
+  <Project Path="OutboxEmailSender.WorkerService/WorkerService.Store.EmailSender.csproj" Id="5978aa5d-bf3d-4d8e-85f5-36094e3db9ee" />
+  <Project Path="ResourceLibrary/Lib.Store.ResourceLibrary.csproj" Id="4c814463-ebb6-41cf-b094-8467255e7a55" />
 </Solution>

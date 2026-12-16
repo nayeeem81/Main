@@ -5,6 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <NuGetAudit>False</NuGetAudit>
+    <AssemblyTitle>Main.Model</AssemblyTitle>
   </PropertyGroup>
 
   <ItemGroup>
@@ -12,7 +13,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Main.Common\Main.Common.csproj" />
+    <ProjectReference Include="..\Main.Common\Lib.Store.Common.csproj" />
+    <ProjectReference Include="..\ResourceLibrary\Lib.Store.ResourceLibrary.csproj" />
   </ItemGroup>
 
 </Project>

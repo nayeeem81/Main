@@ -44,10 +44,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\Main.Common\Main.Common.csproj" />
-		<ProjectReference Include="..\Main.Infrastructure\Main.Infrastructure.csproj" />
-		<ProjectReference Include="..\Main.Services\Main.Services.csproj" />
-		<ProjectReference Include="..\ResourceLibrary\ResourceLibrary.csproj" />
+		<ProjectReference Include="..\Main.Common\Lib.Store.Common.csproj" />
+		<ProjectReference Include="..\Main.Infrastructure\Lib.Store.Data.Infrastructure.csproj" />
+		<ProjectReference Include="..\Main.Services\Lib.Store.Services.csproj" />
+		<ProjectReference Include="..\ResourceLibrary\Lib.Store.ResourceLibrary.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

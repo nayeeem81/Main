@@ -4,6 +4,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <AssemblyTitle>Main.Infrastructure</AssemblyTitle>
   </PropertyGroup>
 
   <ItemGroup>
@@ -41,7 +42,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Main.Model\Main.Model.csproj" />
+    <ProjectReference Include="..\Main.Common\Lib.Store.Common.csproj" />
+    <ProjectReference Include="..\Main.Model\Lib.Store.DomainModel.csproj" />
   </ItemGroup>
 
   <ItemGroup>

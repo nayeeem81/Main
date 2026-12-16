@@ -56,7 +56,7 @@ Return User-Friendly Response to Client ← Generic Message (No Details)
 
 ### Step 1: Install NuGet Packages
 
-Add Serilog to your `Main.WebAppCore.csproj`:
+Add Serilog to your `WebApp.SaasStore.csproj`:
 
 ```bash
 dotnet add package Serilog

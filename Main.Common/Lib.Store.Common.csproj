@@ -11,6 +11,7 @@
     <EnableNETAnalyzers>False</EnableNETAnalyzers>
     <ProduceReferenceAssembly>True</ProduceReferenceAssembly>
     <NuGetAudit>False</NuGetAudit>
+    <AssemblyTitle>Main.Common</AssemblyTitle>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -40,7 +41,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ResourceLibrary\ResourceLibrary.csproj" />
+    <ProjectReference Include="..\ResourceLibrary\Lib.Store.ResourceLibrary.csproj" />
   </ItemGroup>
 
 </Project>
