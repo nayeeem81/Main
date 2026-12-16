@@ -1,0 +1,20 @@
+﻿@if ( User.Identity?.IsAuthenticated != true )
+{
+    <span>
+        @SharedLocalizer["LabelHi"]
+
+        <a id="ancorSignin_Account" href="@Url.Action("Login", "Auth", new { area = "" })">@SharedLocalizer["LoginSignin"]</a>
+        
+        /
+
+        <a id="ancorSignup_Account"
+           href="@Url.Action( "Registration","Auth" ,new { area = "" })">
+            @SharedLocalizer["Register"]
+        </a>
+    </span>
+}
+else 
+{
+    @await Component.InvokeAsync( "AdminMenu" )
+    @await Component.InvokeAsync( "UserMenu" )
+}

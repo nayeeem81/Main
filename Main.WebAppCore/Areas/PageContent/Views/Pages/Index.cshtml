@@ -1,0 +1,136 @@
+﻿@model List<PageDisplayViewModel>
+
+@{
+    ViewData["Title"] = "Page Settings";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.ExcludeHeader = true;
+    var tenantName = TenantSetter.CurrentTenant.TenantName;
+}
+
+ <div class="gap"></div>
+
+<div id="pageListContainer" class="container">
+
+    
+   <div class="page-header">
+
+        <div class="header-text">
+
+            <h1>Manage Tenant Pages</h1>
+
+            <p>View, edit, or delete panels for @tenantName.</p>
+
+        </div>
+
+        <div class="header-actions">
+           
+            <a class="dropdown-item dropdown-item-text icon-button"
+               asp-area="PageContent"
+               asp-controller="Pages"
+               asp-action="NewProductPanel">
+                <i class="fa fa-fw fa-plus"></i>
+
+                <span>
+                         Add Panel
+                </span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor( model => model[0].CompanyName)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor( model => model[0].PageName )
+                    </th>
+
+                    <th></th>
+
+                    <th>
+                        @Html.DisplayNameFor( model => model[0].AddPanelButtons )
+                    </th>
+                   
+                    <th>
+                        @Html.DisplayNameFor( model => model[0].ViewEditButtons )
+                    </th>
+           
+                    
+                </tr>
+            </thead>
+
+            <tbody>
+               @foreach (var item in Model.ToList()) {
+                    <tr>
+                        <td>
+                            <span class="pillar-square">T</span>
+                            @Html.DisplayFor(modelItem => item.CompanyName)
+                        </td>
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.PageName)
+                        </td>
+
+                        <td></td>
+
+                        <td data-label="Action">
+                            <a title="Add Product Panel"
+                                    class="icon-button flex"
+                                    href="@Url.Action("NewProductPanel", "Pages", new { Area = "PageContent", id = item.PageID })">
+                                <i class="fa fa-plus"></i> Product
+                            </a>
+                            <a title="Add Advertisement Panel"
+                                    class="icon-button flex"
+                                    href="@Url.Action("NewAdPanel", "Pages", new { Area = "PageContent", id = item.PageID })">
+                                <i class="fa fa-plus"></i> Ad Panel
+                            </a>
+                        </td>
+
+                        <td data-label="Action">
+
+                            <a title="Edit Page"
+                                    class="icon-button flex"
+                                    href="@Url.Action("EditPageContent", "Pages", new { Area = "PageContent", id = item.PageID })">
+                                <i class="fa fa-edit"></i>
+                            </a>
+
+                            <a title="View Page"
+                                    class="icon-button flex"
+                                    href="@Url.Action("PreviewPageContent", "Pages", new { Area = "PageContent", id = item.PageID })">
+                                <i class="fa fa-eye"></i>
+                            </a>
+                            
+                        </td>
+
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+@section scriptsapp {
+
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/logo.css" />
+}
+
+
+                            
+
+
+

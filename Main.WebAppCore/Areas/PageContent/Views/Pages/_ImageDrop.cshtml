@@ -1,0 +1,29 @@
+﻿@model string?
+
+<div class="image-content" style="text-align:center;" draggable="false">
+    <div title="Product Image" draggable="false">
+        <a class="thumbnail">
+            @if (Model != null && Model.Length > 1)
+            {
+                <img src="@Model"
+                     class="img-responsive new-post-mobile-image"
+                     alt="Product image"
+                     style="max-height:84px;height:84px;max-width:140px;width:140px;"
+                     draggable ="false" />
+            }
+            else
+            {
+                <img src="~/lib/Images/Home/camera.png"
+                     class="img-responsive new-post-mobile-image"
+                     alt="Product image is not available"
+                     style="max-height:84px;height:84px;max-width:140px;width:140px;"
+                     draggable="false" />
+            }
+        </a>
+    </div>
+</div>
+
+
+
+
+

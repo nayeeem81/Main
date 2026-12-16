@@ -1,0 +1,31 @@
+﻿@model ImageFile
+
+<div class="image-content">
+    <div>
+        <a class="thumbnail">
+            @if ( Model != null && Model.RelativeFilePath!.Length > 0)
+            {
+               
+                <img src="@Model.RelativeFilePath"
+                     class="img-responsive new-post-mobile-image"
+                     alt="Post image is not avaliable"
+                     style="max-height:140px; max-width:100%;width:100%;" />
+            }
+            else
+            {
+                <img src="~/lib/Images/Post/camera.png"
+                     class="img-responsive new-post-mobile-image"
+                     alt="Post image is not avaliable"
+                     style="max-height:140px; max-width:100%;width:100%;" />
+                <span id="infoErrorUpload1" style="display:none;color:red;font-size:smaller;">
+                    File size must be less than 7MB!
+                </span>
+            }
+        </a>
+    </div>
+</div>
+
+
+
+
+

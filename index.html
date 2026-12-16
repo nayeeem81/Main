@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="NET 8.0 SaaS Implementation Monolitic Clean Architecture. Uses Identity For Authentication and Authorization. Uses Identity Role and Policy based Tenant Roles. Tenant Resolution for Domain, subdomains and subdirectory based tenants.">
+
+    <meta property="og:title" content="SaaS Implementation | Multi-tenant Store">
+    <meta property="og:description" content="NET 8.0 SaaS Implementation Monolitic Clean Architecture ">
+    <meta property="og:image" content="https://example.com">
+
+    <title> SaaS Implementation | Multi-tenant Store</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet">
+
+    <link href="site.css" rel="stylesheet" />
+
+</head>
+
+<body style="background-color:#0f0f0f;">
+
+    <header class="site-header">
+
+        <h1 id="pik">Multi Tenant Stores</h1>
+
+        <nav class="header-nav">
+
+            <ul>
+
+                <li>
+                    <a href="https://github.com/users/nayeeem81/projects/1">Project</a>
+                </li>
+
+                <li>
+                    <a href="https://github.com/nayeeem81/Main">Github Repository</a>
+                </li>
+
+                <li>
+                    <a href="https://github.com/nayeeem81/Main/wiki">Learning Zone</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <br />
+        <h2> 🏬🛍️Shopping Mall Web App (Multi-Tenant SaaS) </h2>
+
+        <div class="main-content">
+
+            <section>
+
+                <br />
+
+                <b class="red">
+                    We are developing a multi-tenant stores web application.
+                    A store is called tenant ⇄ A tenant is a store. (vice versa)
+                </b>
+
+                <br />
+                <br />
+
+                <h3>
+                    🛍️store is a 🛍️shop inside 🏬shopping mall
+                </h3>
+
+                <p>
+                    The owner of the shop/store can be a legitimate business (with a trade license) or individual (not a professional seller, a freelance seller using the store for his or her own product selling purpose).  We treat the tenant as a shop. Anyone registering in the multitenant web application is the admin of a shop. The registration is for the shop with an email address from the multi-tenant portal:
+                </p>
+
+                <br />
+
+                <h3>
+                    🌐www.tenantors.com
+                </h3>
+
+                <br />
+
+                <p>
+                    The registration is for the shop with an email address from the portal (example: 🌐www.tenantors.com). An email can be used for multiple tenants. Just like a single sign in across all tenants. Read followng for understanding the detail, about the multi-tenant web application. We explain first, the application related keywords and objects. We must undertand them to get a complete view about the concept & story of the multi-tenant SaaS.
+                </p>
+
+            </section>
+
+            <a href="#pik"> back to up </a>
+
+        </div>
+
+
+        <br />
+        <h2>   Tenant🛍️ & User🔑  </h2>
+
+        <div class="main-content">
+
+            <section>
+
+                <h3>Further Details To Understand the story better next...</h3>
+
+                <br />
+                <br />
+
+                <h3>
+                    1. 🛍️Tenants:
+                </h3>
+
+                <p>
+                    Tenants are a shop. Tenant is created with an email address. The person who owns the email address is the first admin user of the shop, may be the owner. He can create it on behalf of the owner.
+                </p>
+
+                <br />
+
+                <h3>
+                    2. 🔑Users:
+                </h3>
+
+                <p>
+                    Initial tenant creation, this multi-tenant web application; assigns the user (email) as an admin of the shop. Then, he/she can add more users by invitation (email) link. A user can own multiple Tenant with the same email address. He/she can work under a Tenant (from an invite) keeping his/her own tenants. A user can work for multiple tenants with one email address.
+                </p>
+
+            </section>
+
+        </div>
+
+        <br />
+
+        <h2>🌐Tenant Types (domain / subdomain / subdirectory)</h2>
+
+        <div class="main-content">
+
+            <b class="tenanttypesred">
+                Tenant name is:🆔kaiassociates
+            </b>
+
+            <br /><br />
+
+            <b>kaiassociates</b> can host in 3 differnt ways to use our
+            <b>Multi Tenant Web App Store Features.</b>
+
+
+            <h3>🌐Domain:🆔www.kaiassociates.com</h3>
+
+
+            <p>
+                After creating a tenant, the user can add a domain for the tenant. The tenant needs to add the web application Ip address to his domain provider as his shop website host. The tenant will use their own domain URL and use the multi-tenant web application provided with shop-related features.
+            </p>
+
+
+            <h3>🌐Subdomain:🆔www.kaiassociates.tenantors.com  </h3>
+
+            <b>Unique username is the name of the subdomain</b>
+
+            <p>
+                After creating a tenant, the user can add a sub domain for the tenant under the web application domain. The tenant needs no Ip address or domain provider. Rather, the tenant needs to provide a unique name (if nobody is using the same name) as their sub domain. The tenants use their own subdomain-based URL and use the multi-tenant web application provided with shop-related features.
+            </p>
+
+            <h3>🌐Subdirectory:🆔www.tenantors.com/kaiassociates/</h3>
+
+            <b>Unique username is the name of the subdirectory</b>
+
+            <p>
+                After creating a tenant, the user by default gets a directory for the tenant under the web application domain. The sub directory will be created by the unique username during the creation of the Tenant. The tenants use their subdirectory-based URL and use the multi-tenant web application provided with shop-related features.
+            </p>
+
+            <br />
+
+            <a href="#pik"> back to up </a>
+
+        </div>
+
+
+        <br />
+
+        <h2>👤Login Approach</h2>
+
+        <div class="main-content">
+
+            <p>
+                Tenant is registered by an user email. Verify email link sent upon registration form submission. User gets admin role and a subdirectory for the tenant (default). He/She must must verify the registered email to activate the tenant account.
+
+                <br />
+                <br />
+
+                Tenant user can login and access the store work space only using verified email.
+            </p>
+
+            <p>
+                <b>
+                    After email verification, user will login in the website, from where the user was registered. (example:🌐www.tenantors.com)
+                </b>
+            </p>
+
+            <p>
+                1. After successful Login, the tenant admin can add a domain for his own store. Once the domain is configured, the user can login from there own domain.
+
+                <h3 class="red">
+                    🌐🆔www.kaiassociates.com
+                </h3>
+            </p>
+
+            <p>
+                2. After successful Login, the tenant admin can configure the subdomain in the website. They will get a sub domain for his store. the user will continue login from the same website or with the subdomain website.
+
+
+
+                <h3 class="red">
+                    🌐🆔www.kaiassociates.tenantors.com
+                </h3>
+            </p>
+
+            <p>
+                3. After successful Login, the tenant admin can configure the domain or subdomain in the website. They will get a domain/sub domain for his store. Otherwise the user from default subdirectory workspace continue login from the same website.
+
+                <h3 class="red">
+                    🌐🆔www.tenantors.com/kaiassociates
+                </h3>
+
+            </p>
+            <h3>
+                Summary:
+            </h3>
+            <p>
+
+
+                <b>
+                    🛍️Tenant View:
+                </b>
+
+                In the above three cases: it is the way how the tenant (store) users will login, use their own work space and how customers will find their online store. The tenants may boost their online presence using media, social media or use web url in a name card.
+                <br />
+                <br />
+
+                <b>
+                    🛠️Technical View:
+                </b>
+
+                It will confirm the isolation of the store identity and their  independent work space for each tenant inside the multi tenant web application.
+            </p>
+        </div>
+
+
+        <br />
+        <h2>🛍️Tenant Work Space</h2>
+        <div class="main-content">
+
+            <div class="crimson-main-content">
+
+                <b style="font-size:x-large;">
+                    🛍️🆔Tenant Website
+                </b>
+
+                <br />
+                <br />
+
+                <b style="font-size:larger;">
+                    Tenant has it's own work space. Users can upload products, add ads (images, links) and arrange the pages by their choice.
+                </b>
+
+                <br />
+                <br />
+
+                <b style="font-size:larger;">
+                    Think the workspace as your shop in a shopping mall:
+                </b>
+
+                <br />
+                <br />
+
+                <b style="font-size:larger;">
+                    You plan in similar concept: the way the owner and managers plan, design interior and arrange products of a shop to display!
+                </b>
+
+                <br />
+                <br />
+
+            </div>
+
+            <br />
+
+            <h3>
+                🌐Store Features (for tenant):
+            </h3>
+
+            <section>
+
+                <p class="feature">
+                    🛍️🔄(50%) Tenant Profile: (domain setup / buy domain, invite users)
+                    <br />
+                    🔒🔄(100%) Security & Isolation: Manage user account and change password
+                    <br />
+                    📦🔄(100%) Product Manager: Manage Products (add, edit, delete, view) with admin dashboard
+                    <br />
+                    🖼️🔄(100%) Advertisement Manager: (create ads with images, texts, links)
+                    <br />
+                    🎛️🔄(100%) Page Manager: (small CMS to organize the products and ads with different templates)
+                    <br />
+                    🛒🟥(0%) Shopping Cart and Order Processing: (Pending Development)
+                    <br />
+                    📝🟥(0%) Payment Manager: (Pending Development)
+                    <br />
+                </p>
+
+            </section>
+
+            <a href="#pik"> back to up </a>
+
+        </div>
+
+        <br />
+        <h2>👑Conecpt of the Story</h2>
+        <div class="main-content">
+
+            <section>
+
+                <p>
+                    You have a business with a valid trade license and do business professionally. You can register to open a shop. To open a shop, you need an email address to register. You are the owner of the shop. You are the admin on the shop website.
+                </p>
+
+                <p>
+                    You have staff in your business. After registering at the shop, you can add staff with an invite link. You need to provide the email address of the staff to work for your online shop. You are the administrator of the shop. You can invite staff to join. You can add an invitation to join as an admin or a manager.
+                </p>
+
+                <p>
+                    The staff can accept or reject your invitation to join. If the staff accepts your invitation, they must have an account on the multi-tenant web application. Your invitation will create his account in the application. An email will be sent from the Web Application to verify his/her email address. Once he/she verifies the link in his/her email inbox, he/she can login with the email and password in your shop.  Based on the type of invitation, the staff can perform specific tasks of the shop.
+                </p>
+
+            </section>
+
+            <a href="#pik"> back to up </a>
+
+        </div>
+
+        <br />
+        <h2> 🐧Hosting Environment (Linux VPS) </h2>
+        <div class="main-content">
+
+            <div class="crimson-main-content">
+
+                <br />
+
+                <h3 class="crimson">
+                    🐧Linux Environment In ☁️VPS
+                </h3>
+
+                <br />
+                <br />
+
+                <h3 class="crimson">
+                    Internet➡️&nbsp;&nbsp;&nbsp;Nginx Reverce Proxy🔒🛡️➡️&nbsp;&nbsp;&nbsp;Router to Web App🖥️
+                </h3>
+
+                <br />
+
+                He/she will go to the link of the tenant URL; browser sends the request to the server (multi-tenant shopping host). Multi-tenant web application hosted on a Linux VPS: Nginx reverse proxy receives the request and acts as router for Multi-Tenant Web Application. This layer of security is a Sheild for the shopping host.
+
+                <br />
+                <br />
+
+                <h3 class="crimson">
+                    Internet➡️&nbsp;&nbsp;&nbsp;Nginx Reverce Proxy🔒🛡️🔀&nbsp;&nbsp;&nbsp;Load Balance🖥️🖥️🖥️
+                </h3>
+
+                <br />
+
+                Nginx convert https (encrypted) requests to http (decrypted) requests, Routing for (domain, sub domain) tenants to the host, Scale during high traffic times as load balancer, by shop visitors to multiple instances of VPS or different ports of the same VPS, limit the request per tenant to stop crashing the server by any abusive user or DDOS attack. The response from the shopping host is again encrypted and returned to the browser by Nginx.
+
+
+            </div>
+
+            <a href="#pik"> back to up </a>
+
+        </div>
+
+        <br />
+        <h2>🚀 Architecture</h2>
+        <div class="main-content">
+            <p>
+                <b>Monolithic Architecture</b>: Monolithic architecture is a traditional software design where all components of an application—such as the user interface, business logic, and database access—are combined into a single, unified, and self-contained codebase. It runs and deploys as one single unit. We chose monolithic architecture for this project because it simplifies development, testing, and deployment. It allows us to focus on building a cohesive application without the overhead of managing multiple services or microservices. This approach is particularly suitable for small to medium-sized applications where the complexity of a distributed system is not justified.
+            </p>
+            <p>
+                <b>Tenant Isolation </b>: We provided effort in the scaling process by providing optimized database queries by query filters and implementing efficient caching strategies and tenant isolation strategies using .Net 8.0 middleware pipeline. We are provideing Tenant resolution for domain, subdomains and subdirectory based tenants and Policy based Tenant Roles handelig and validating against the request and server memory cache. In the process of Tenant Role assignment, we keet isolatin in our concern. We keep the tenant, country, region, host type, user and tenant roles inconsideration in each tables in database. TenantId is the primary filter. But we validate together with the tenant's other attributes in combinatin and logging and carefully doing cacheing the request pipeline, tryig to keep the tenant isolatin as the number one priority of the application design and architecture design structure.
+            </p>
+            <p>
+                <b>Scale the Monolithic Application </b>: To scale a monolithic architecture for a multi-tenant store using a shared database, must optimize, how the single application handle resources and how the database separates tenant data. Scaling a monolith involves two distinct paths: vertical scaling (making the single server stronger) and horizontal scaling (cloning the entire monolith across multiple servers). For a multi-tenant store, horizontal scaling is often more effective, as it allows for better load distribution and fault tolerance. However, it requires careful management of shared resources (distributed cache redis) and tenant data isolation.
+            </p>
+            <p>
+                <b>Clean Architecture</b>: Clean architecture is a software design pattern that organizes code into independent, concentric layers centered around business logic. The primary goal is to separate your core application logic from external concerns like databases, user interfaces, frameworks, and tools.
+            <p />
+
+            <br />
+
+            <a href="#pik"> back to up </a>
+
+        </div>
+
+        <br />
+        <h2>🚀Multi-Tenant application .NET 8.0</h2>
+        <div class="main-content">
+
+            <p>
+                <b class="color-profile-naim">
+                    Naim:
+                </b>
+                <b>
+                    Monolithic Architecture: Clean Architecture - One Application - Shared Database
+                </b>
+            </p>
+
+            <p>
+                <b class="color-profile-googoleai">Google AI</b>
+                Multi-tenant applications in .NET 8.0 are highly scalable because they pool infrastructure, allowing a single deployed instance or web cluster to serve thousands of customers (tenants) efficiently.Instead of scaling the entire web project, developers scale specific high-traffic services horizontally, such as background jobs, database queries, and microservices.
+            </p>
+
+        </div>
+
+        <br />
+        <h2>How .NET 8.0 Multi-Tenancy Scales:</h2>
+        <div class="main-content">
+
+            <p>
+                Instead of scaling the entire monolith, you scale only the stressed components. This selective scaling is achieved through specific methods:
+            </p>
+
+            <p>
+                <b class="color-profile-googoleai">
+                    Horizontal Compute Scaling:
+                </b>
+                You can deploy multiple instances of your .NET 8.0 Web API behind a load balancer. When a heavy-traffic tenant creates a massive spike in requests, you simply add more server instances to the pool (scale-out). Because the infrastructure is shared, this absorbs the traffic without provisioning new servers from scratch.
+            </p>
+
+            <p>
+                <b>The Web Project (The Entry Point):</b>
+                Scales horizontally. You just duplicate the same ASP.NET Core web app across multiple instances to handle more incoming HTTP requests.
+            </p>
+
+            <p>
+                <b>Asynchronous Background Processing: </b>
+                <br />
+
+                For high-traffic operations (like generating reports or processing tenant-specific invoices), .NET 8.0 uses message queues (e.g., RabbitMQ, Azure Queue Storage). The web project offloads these heavy jobs to background workers, preventing the primary web project from crashing or slowing down.
+            </p>
+
+            <p>
+                <b>Database Partitioning (Sharding):</b>
+                <br />
+
+                As your tenant base grows, the database becomes the primary bottleneck. .NET 8.0 (often using Entity Framework Core) can utilize global query filters to automatically append a TenantId to every query, or route traffic to different databases based on the active tenant. If a specific tenant is very high-traffic, their specific database or table is moved to a dedicated, high-performance server (vertical scaling).
+            </p>
+
+            <p>
+                <b>Tenant-Aware Caching:</b>
+                <br />
+
+                To handle read-heavy traffic, .NET 8.0 applications rely on distributed caches (like Redis). Data is cached at the tenant level, so heavy requests for one tenant's inventory or dashboard are served directly from the cache without hitting the database.
+            </p>
+
+            <p>
+                <b>The Web Project vs. High-Traffic Components </b>
+                <br />
+
+                In a multi-tenant environment, you almost always scale the compute instances and background workers, not the isolated "web project" file itself.
+            </p>
+        </div>
+
+        <br />
+
+        <h2>How to scale this application:</h2>
+
+        <div class="main-content">
+            <p>
+                <b class="color-profile-naim">
+                    Naim:
+                </b>
+                My deployment infrastructure is Linux VPS. I am using shared database. If traffic grows, what strategy the application architecture should I use?
+            </p>
+
+            <p>
+                <b class="color-profile-naim">
+                    Naim:
+                </b>
+                Like: 1. Web project, Shared Service project, Shared Common prohect, Domain Project (models & repository interfaces), Infrastructure Project (dbcontext and repository). It is considered as monolitich, right?
+            </p>
+
+            <p>
+                <b class="color-profile-googoleai">
+                    Google AI:
+                </b>
+                Yes, your current architecture is a monolithic architecture.
+            </p>
+
+            <p>
+                Even though you have separated the code into different projects (Web, Service, Domain, Infrastructure), they are compiled together and run as a single process on your Linux VPS.
+            </p>
+
+            <p>
+                <b class="color-profile-naim">
+                    Naim:
+                </b>
+                I have shared service project. It can use api project (currently  don't have). In current architecture: how to scale? If  I introduce a API project, then, how can I scale? Also, explaine , how to scale one instance of application is instantiated multiple instances, and how the traffic route to thse instances?
+            </p>
+        </div>
+
+        <br />
+        <h2>
+            How to scale your monolithic architecture:
+        </h2>
+        <div class="main-content">
+            <p>
+                Here is exactly how to scale your monolithic architecture, how introducing a separate API project changes the strategy, and how routing works across multiple instances.
+            </p>
+
+            <p>
+                Following are the strategies for scaling your current monolithic architecture and the potential benefits of introducing a separate API project:
+            </p>
+
+            <h3>
+                Strategy 1: Scaling Your Current monolithic Architecture
+            </h3>
+
+            <p>
+                Because your entire application runs as a single process, you cannot scale just the "Shared Service project" on its own. You must scale the entire monolith together.
+            </p>
+
+            <p>
+                <b>Vertical Scaling First:</b>
+                <br />
+
+                Upgrade your Linux VPS to a higher tier with more CPU cores and RAM. This is the fastest, zero-code way to handle more traffic.
+            </p>
+
+            <p>
+                <b>Database Connection Pooling:</b>
+                <br />
+                Since you use a shared database, multiple application threads will compete for database connections. You must optimize your connection pool size in your appsettings.json connection string so the database doesn't choke.
+            </p>
+
+            <p>
+                <b>In-Memory Caching:</b>
+                <br />
+
+                Use .AddMemoryCache() in .NET 8.0 to store frequently requested, non-tenant-specific data directly in the VPS RAM to avoid hitting the shared database.
+            </p>
+
+            <h3>
+                Strategy 2: Scaling by Introducing an API Project
+            </h3>
+
+            <p>
+                If you split your architecture so that the Web Project (frontend/UI) communicates with a separate API Project (backend logic, services, and database access), you gain better scaling flexibility.
+            </p>
+
+            <p>
+                <b>Independent Scaling:</b>
+                <br />
+
+                You can deploy the Web project and the API project onto two completely separate Linux VPS instances.
+            </p>
+
+            <p>
+                <b>Targeted Resource Allocation:</b>
+                <br />
+
+                If your traffic involves heavy data processing, your API VPS will need high CPU/RAM. If your traffic is just users loading static web pages, your Web VPS can remain small and cheap.
+            </p>
+
+            <p>
+                <b>API Worker Pools:</b>
+                <br />
+
+                If the API becomes the bottleneck, you can duplicate only the API project across 3 or 4 separate Linux servers, while keeping only 1 server for the Web frontend.
+            </p>
+
+        </div>
+
+        <br />
+
+        <h2>How one Instance Becomes Multiple Instances:</h2>
+
+        <div class="main-content">
+            <p>
+                <b class="color-profile-googoleai">
+                    Google AI:
+                </b>
+
+                To turn one instance into multiple instances on a Linux VPS infrastructure, you use a process called Horizontal Scaling (Scaling Out).
+            </p>
+
+            <p>
+                <b>Clone the Environment:</b>
+                <br />
+                You provision 2 or more separate Linux VPS instances (e.g., VPS 1, VPS 2, VPS 3).
+            </p>
+
+            <p>
+                <b>Deploy the Code:</b>
+
+                <br />
+
+                You deploy the exact same compiled .NET 8.0 published folder to all of those VPS instances.
+            </p>
+
+            <p>
+                <b>Keep them Stateless:</b>
+
+                <br />
+
+                For this to work, the application must not save files (like uploaded user images) or user sessions locally on the VPS disk. Sessions should be stored in a shared distributed cache (like Redis), and files should go to an object storage service (like AWS S3 or MinIO).
+            </p>
+        </div>
+
+        <br />
+        <h2>How Traffic Routes to These Instances:</h2>
+        <div class="main-content">
+            <p>
+                <b class="color-profile-googoleai">
+                    Google AI:
+                </b>
+
+                <br />
+
+                To split traffic among your multiple VPS instances, you must place a Reverse Proxy / Load Balancer in front of them. On Linux, Nginx or HAProxy are the industry standards for this.
+            </p>
+
+            <p>
+                <b>
+                    Step 1: [ Incoming User Traffic ]
+                </b>
+
+                <br />
+
+                When a user goes to your domain name (e.g., www.example.com). The DNS resolves this to the public IP of your Nginx server:
+            </p>
+
+
+            <p>
+                <b>
+                    Step 2: [ Nginx Load Balancer ]
+                    (Public IP: 192.168.1.1) :
+                </b>
+                <br />
+
+                Seneds the traffic to your multiple VPS instances based on the load balancing algorithm you choose:
+            </p>
+
+            <p>
+
+                Step 3:
+                <br />
+                1. [ VPS Instance 1 ] :(Port: 5000)
+                <br />
+                2. [ VPS Instance 2 ] :(Port: 5000)
+                <br />
+                3. [ VPS Instance 3 ] :(Port: 5000)
+                <br />
+            </p>
+
+            <p>
+                <b>The Entry Point:</b>
+                <br />
+
+                Your domain name points directly to the single IP address of the Nginx server.
+            </p>
+
+            <p>
+                <b> The Routing Rules:</b>
+                <br />
+                You configure Nginx with the private IP addresses of your .NET 8.0 VPS instances.
+            </p>
+
+            <p>
+                <b>Load Balancing Algorithms:</b>
+                <b>
+                    Nginx passes the traffic using specific rules:
+                </b>
+
+                <br />
+
+                <b>1. Round Robin:</b>
+
+                Sends request 1 to VPS 1, request 2 to VPS 2, request 3 to VPS 3, and repeats.
+
+            </p>
+
+            <p>
+                <b>2. Least Connections:</b>
+                <br />
+
+                Sends the next user request to whichever VPS is currently handling the least amount of active traffic.
+            </p>
+
+            <p>
+                <b> 3. Ip Hash (Sticky Sessions):</b>
+                <br />
+
+                Ensures a specific tenant or user always hits the exact same VPS instance, which is helpful if you cannot use a shared distributed cache yet.
+            </p>
+
+            <br />
+
+            <a href="#pik"> back to up </a>
+            <br />
+        </div>
+
+        <br />
+        <h2>Knowledge Cultivation</h2>
+        <div class="container">
+            <div class="main-content">
+
+                <h3>Project goals</h3>
+
+                <p align="justify">
+                    <b>Volunteering for Code Reuse</b>
+                    <br />
+                    <br />
+                    Volunteering your time is one of the best examples of giving back to the community. While this can be one of the more time-consuming ways to give back, it can also be the most fulfilling and hands-on.
+                </p>
+
+                <br />
+                <br />
+
+                <p align="center">
+                    <b>
+                        “Knowledge is meant to be shared. I am dedicated to empowering the next generation of engineers. Goal is to create a community with same motivation.”
+                    </b>
+                </p>
+
+                <br />
+                <br />
+
+                <a href="#pik"> back to up </a>
+
+            </div>
+            <div class="main-content">
+
+                <h3>Tech stack & technologies</h3>
+
+                <p align="justify">
+
+                    🛠️ Development Tool (IDE)
+                    <br />
+
+                    🛠️ Framework: .NET 8.0
+                    <br />
+
+                    🛠️ Language: C#
+                    <br />
+
+                    🛠️ ORM: Entity Framework Core
+                    <br />
+
+                    🛠️ Database: Sql Server
+                    <br />
+
+                    🛠️ Database Tool: Sql Server Management Studio 2022
+
+                    <br />
+                    <br />
+
+                    Frontend & Styling
+                    <br />
+
+                    🎨 Scripting: JavaScript
+                    <br />
+
+                    🎨 Markup: HTML5
+                    <br />
+
+                    🎨 Styling: CSS3
+                    <br />
+
+                    🎨Preprocessors: SCSS, Less
+                    <br />
+                    <br />
+
+                    DevOps & Infrastructure
+                    <br />
+
+                    🎨Source Control (ALCM) Git
+                    <br />
+
+                    🚀 Dev Ops (Agile) Git Hub Project
+                    <br />
+
+                    🐋 Containerization: Docker
+
+                </p>
+
+                <br />
+                <a href="#pik"> back to up </a>
+
+            </div>
+        </div>
+
+        <br />
+        <h2>Deliver code & build community</h2>
+        <div class="main-content">
+            <p align="justify">
+                This community is tring to deliver and engage engineers to practice collaborative production-grade software engineering. Our goal is to collectively design, build, and document a complete Multi-Tenant SaaS Storefront using .NET 8.0 ASP.NET Core MVC. Our focus is to encourage, engage new engineers and learners to join, learn and contribute in this community & project.
+            </p>
+
+            <h2>
+                Learn & Create Code
+            </h2>
+
+            <div class="container">
+                <div class="content-section">
+                    <p align="justify">
+                        <b>🚑 Real-World Problem Solving</b>
+                        We solve production challenges like tenant isolation pipelines, global database filtering with EF Core, and secure client-side scripting.
+                        <b>[ON GOING]</b>
+                    </p>
+
+                    <p align="justify">
+                        <b>📝 Interactive Course Materials</b>
+                        Every major architectural component is accompanied by step-by-step documentation, real-life examples, and actionable lab challenges.
+                        <b>[Plan]</b>
+                    </p>
+                </div>
+
+                <div class="content-section">
+                    <p align="justify">
+                        <b>✨Co-Authoring Code</b>
+                        Community members collaborate directly through GitHub Pull Requests, code reviews, and automated CI/CD pipeline building. <b>[Plan]</b>
+                    </p>
+                    <p align="justify">
+                        <b>👍 DevOps & Delivery</b>
+                        We hopefully will finish by publishing our codebases to live Linux VPS servers, mastering the entire software development lifecycle (SDLC).<b>[ON GOING]</b>
+                    </p>
+                </div>
+            </div>
+
+            <a href="#pik"> back to up </a>
+        </div>
+
+        <br />
+        <h2>🚀 Course curriculum Outline</h2>
+        <div class="main-content">
+            <p>
+                <b>Here is a structured course curriculum blueprint:</b>
+
+                Source material designed specifically for your .NET 8.0 ASP.NET Core MVC Multi-Tenant Store application. This curriculum is architected to teach junior developers how to build a production-ready SaaS (Software as a Service) platform using Clean Architecture.
+
+            </p>
+
+            <p>
+                <b>📚 Chapter 1</b>
+                <br />
+
+                1. Architecture & SaaS Practices
+                <br />
+                2. Multi-Tenant Architecture & Domain Foundations
+                <br />
+                3. Understanding Tenant Isolation Strategies (Single DB vs. Multi-DB).
+                <br />
+                4. Setting up Clean Architecture layers (Core, Infrastructure, Web).
+            </p>
+
+            <p>
+                <b>📚 Chapter 2</b>
+                <br />
+
+                1. Data Isolation with EF CoreQuery Filters for automated Tenant Isolation.
+                <br />
+                2. Database migrations management on a shared platform.
+            </p>
+
+            <p>
+                <b>📚Chapter 3</b>
+                <br />
+                1. Modern MVC with Vanilla JavaScript
+                <br />
+                2. Building dynamic, non-blocking UI storefronts.
+                <br />
+                3. Asynchronous fetching (fetch API), secure anti-forgery tokens, and modular DOM scripts.
+            </p>
+
+            <p>
+                <b>📚 Chapter 4</b>
+                <br />
+                1. Production Deployment & DevOps
+                <br />
+                2. Managing environments safely via GitHub Actions and secrets.
+                <br />
+                3. Publishing, proxy configuration (Nginx), and hosting on a Linux VPS.
+            </p>
+
+            <br />
+
+            <a href="#pik"> back to up </a>
+
+        </div>
+        <br />
+        <div class="container">
+            <div class="content-section">
+                <header>
+                    <h2>✍️ About Me</h2>
+                </header>
+
+                <b>
+                    Hi there, I'm Naim Ul Islam Prodhan 👋
+                </b>
+
+                I am an engineer, father, and community advocate from Bangladesh. My journey has taken me from local corporate offices to travels abroad, and now into the world of open-source and self-taught engineering.
+                <br />
+                <br />
+
+                <b class="color-profile-naim">
+                    naimul.prodhan81@hotmail.com
+                </b>
+
+                <br />
+
+                <b>
+                    Email me to join this project as a contributor (code, test, teach, content, business, fund) or  queries about the goals, objectives. Email to share new ideas and join actively to help build this community with strong focus.
+                </b>
+            </div>
+
+            <div class="content-section">
+                <header>
+                    <h2>📖 Perseverance </h2>
+                </header>
+
+                In January 2024, I survived a mild brain stroke that temporarily took away my ability to speak. Facing a long recovery and time away from full-time work, I chose to redirect my energy toward continuous learning and technology. I rebuilt my skills step-by-step—using my phone and tools like Google Colab to learn new programming languages and frameworks.
+
+                <br />
+                <br />
+
+                Today, I am healthy, speaking again, and driven by a new purpose:
+
+                <b>to share my knowledge and give back to the tech community.</b>
+
+                <br />
+                <br />
+
+                <b>
+
+                    “Knowledge is meant to be shared. I am dedicated to empowering the next generation of engineers. Goal is to create a community with same motivation.”
+
+                </b>
+
+            </div>
+        </div>
+
+        <br />
+        <h2>
+            Google AI used to Generate Content
+        </h2>
+        <div class="main-content">
+
+            <b>Based on my search, query and questions</b>
+
+            <h3>
+                For Jwt Token for Multi Tenant Impementation
+            </h3>
+
+            <p>
+                [1] [https://andrewlock.net](https://andrewlock.net/implementing-custom-token-providers-for-passwordless-authentication-in-asp-net-core-identity/)
+                [2] [https://stackoverflow.com](https://stackoverflow.com/questions/42593188/how-to-customize-reset-password-token-in-asp-net-core-identity)
+                [3] [https://www.mindbowser.com](https://www.mindbowser.com/spring-security-multi-provider-authentication/)
+                [4] [https://csharp-video-tutorials.blogspot.com](https://csharp-video-tutorials.blogspot.com/2019/10/aspnet-core-custom-token-provider.html)
+                [5] [https://learn.microsoft.com](https://learn.microsoft.com/en-us/previous-versions/aspnet/dn613280%28v=vs.108%29)
+                [6] [https://aspnet-docs-example.readthedocs.io](https://aspnet-docs-example.readthedocs.io/en/latest/autoapi/Microsoft/AspNet/Identity/DataProtectorTokenProvider/)
+                [7] [https://www.stevejgordon.co.uk](https://www.stevejgordon.co.uk/asp-net-core-identity-token-providers)
+                [8] [https://dotnettutorials.net](https://dotnettutorials.net/lesson/how-to-store-tokens-in-asp-net-core-identity/)
+                [9] [https://docs.tetrate.io](https://docs.tetrate.io/service-bridge/operations/multiple-iam-keys)
+                [10] [https://dotnettutorials.net](https://dotnettutorials.net/lesson/how-to-store-tokens-in-asp-net-core-identity/)
+                [11] [https://stackoverflow.com](https://stackoverflow.com/questions/59394909/asp-net-core-identity-make-tokens-email-confirmation-password-reset-etc-va)
+                [12] [https://stackoverflow.com](https://stackoverflow.com/questions/77986146/asp-net-core-custom-token-provider-use-across-different-projects)
+                [13] [https://learn.microsoft.com](https://learn.microsoft.com/en-us/aspnet/core/security/data-protection/configuration/overview?view=aspnetcore-10.0)
+                [14] [https://stackoverflow.com](https://stackoverflow.com/questions/74110441/net-core-identity-server-custom-token-provider-generating-long-token-string)
+            </p>
+
+            <h3>
+                Configure Session Options
+            </h3>
+
+            <p>
+                [1] [https://antondevtips.com](https://antondevtips.com/blog/master-configuration-in-asp-net-core-with-the-options-pattern)
+                [2] [https://www.freedesktop.org](https://www.freedesktop.org/software/fontconfig/fontconfig-user.html)
+                [3] [https://commons.apache.org](https://commons.apache.org/proper/commons-configuration/userguide/howto_builders.html)
+                [4] [https://medium.com](https://medium.com/asp-dotnet/why-anti-forgery-tokens-use-in-net-core-75ab11f6c2da)
+                [5] [https://medium.com](https://medium.com/@robert0321/asp-net-security-best-practices-protecting-your-web-applications-a9ea012d7434)
+                [6] [https://www.youtube.com](https://www.youtube.com/watch?v=G910vWOdhQ8)
+            </p>
+
+            <h3>
+                Default ValidateAntiForgeryToken
+            </h3>
+
+            <p>
+                [1] [https://www.syncfusion.com](https://www.syncfusion.com/blogs/post/10-practices-secure-asp-net-core-mvc-app)
+                [2] [https://learn.microsoft.com](https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-mvc-app/controller-methods-views?view=aspnetcore-10.0)
+                [3] [https://www.itb.ec.europa.eu](https://www.itb.ec.europa.eu/docs/guides/latest/installingValidatorProduction/index.html)
+                [4] [https://steeltoe.io](https://steeltoe.io/docs/v3/management/cloud-foundry.html)
+                [5] [https://www.linkedin.com](https://www.linkedin.com/posts/amrsaafan_one-of-the-common-issues-that-appear-in-any-activity-7385279767153037312-18ab)
+                [6] [https://docs.umbraco.com](https://docs.umbraco.com/umbraco-forms/13.latest/developer/configuration)
+                [7] [https://www.red-gate.com](https://www.red-gate.com/simple-talk/development/web/how-to-secure-legacy-asp-net-mvc-against-csrf-attacks/)
+                [8] [https://www.c-sharpcorner.com](https://www.c-sharpcorner.com/article/learn-about-action-filters-in-asp-net-mvc/)
+                [9] [https://andrewlock.net](https://andrewlock.net/automatically-validating-anti-forgery-tokens-in-asp-net-core-with-the-autovalidateantiforgerytokenattribute/)
+                [10] [https://fiware-orion.readthedocs.io](https://fiware-orion.readthedocs.io/en/master/orion-api.html)
+            </p>
+
+            <h3>
+                Global Excepton Handling
+            </h3>
+
+            <p>
+                [1] [https://medium.com](https://medium.com/@Moltech/middleware-in-net-enhancing-request-handling-with-custom-logic-7bf4f7a648a6)
+                [2] [https://medium.com](https://medium.com/@mina.abdo/middleware-and-request-pipeline-in-asp-net-core-73044052c88a)
+                [3] [https://www.linkedin.com](https://www.linkedin.com/pulse/kiss-try-catch-goodbye-middleware-cleaner-more-manageable-islam-5dmhc)
+                [4] [https://medium.com](https://medium.com/we-are-developers/middleware-in-asp-net-core-c94d82dc3ef6)
+                [5] [https://medium.com](https://medium.com/@AntonAntonov88/handling-errors-with-iexceptionhandler-in-asp-net-core-8-0-48c71654cc2e)
+                [6] [https://blog.elmah.io](https://blog.elmah.io/error-logging-middleware-in-aspnetcore/)
+                [7] [https://learn.microsoft.com](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling?view=aspnetcore-10.0)
+                [8] [https://www.infoworld.com](https://www.infoworld.com/article/2257411/how-to-use-serilog-in-aspnet-core.html)
+                [9] [https://antondevtips.com](https://antondevtips.com/blog/logging-best-practices-in-asp-net-core)
+                [10] [https://last9.io](https://last9.io/blog/serilog-configuration/)
+                [11] [https://www.c-sharpcorner.com](https://www.c-sharpcorner.com/UploadFile/a3d5d0/structured-logging-with-serilog-and-seq-part-2/)
+            </p>
+
+            <h3>
+                View and Analyze Your Serilog/Log files
+            </h3>
+
+            <p>
+                [1] [https://dzone.com](https://dzone.com/articles/multi-tenancy-implementation-using-spring-boot-and)
+                [2] [https://oneuptime.com](https://oneuptime.com/blog/post/2026-01-27-nodejs-multi-tenancy/view)
+                [3] [https://oneuptime.com](https://oneuptime.com/blog/post/2026-01-26-multi-tenant-apps-dotnet/view)
+                [4] [https://dev.to](https://dev.to/heterl0/building-multi-tenant-applications-with-nextjs-a-custom-subdomain-approach-5105)
+                [5] [https://medium.com](https://medium.com/@odenigbo67/subdomain-driven-schema-isolated-multi-tenancy-using-nestjs-872c0f279b44)
+                [6] [https://dev.to](https://dev.to/leandroveiga/building-a-multi-tenant-minimal-api-architecture-with-net-8-40he)
+                [7] [https://milantoncic.medium.com](https://milantoncic.medium.com/structured-logging-in-asp-net-core-using-serilog-421de2679867)
+                [8] [https://www.euphoricthought.com](https://www.euphoricthought.com/enhancing-log-management-with-serilog-and-graylog/)
+                [9] [https://blog.angelwebdesigns.com.au](https://blog.angelwebdesigns.com.au/structured-logging-with-serilog-in-asp-net-core/)
+            </p>
+
+            <h3>
+                Keep Log Seperately in Places (layers)
+            </h3>
+
+            <p>
+                [1] [https://www.youtube.com](https://www.youtube.com/watch?v=T-EiJQOKNpk)
+                [2] [https://www.linkedin.com](https://www.linkedin.com/pulse/structured-logging-logs-management-case-study-using-aspnet-sofer-%E7%A7%8B%E7%A6%8F)
+                [3] [https://www.reddit.com](https://www.reddit.com/r/selfhosted/comments/14ykic7/simple_app_for_monitoring_server_log/)
+                [4] [https://www.alexhyett.com](https://www.alexhyett.com/app-logs-dotnet-seq-5-serilog/)
+                [5] [https://medium.com](https://medium.com/@nithidol/spring-boot-3-logging-for-monitoring-1a42e157bcd9)
+                [6] [https://dev.to](https://dev.to/iamcymentho/mastering-distributed-tracing-with-serilog-and-seq-in-net-fp)
+                [7] [https://benfoster.io](https://benfoster.io/blog/serilog-best-practices/)
+                [8] [https://yisusvii.medium.com](https://yisusvii.medium.com/structured-logging-in-net-8-isolated-a-comprehensive-guide-3da16ce62e4b)
+                [9] [https://satyampushkar.medium.com](https://satyampushkar.medium.com/serilog-logging-to-console-seq-elasticsearch-file-using-dotnet6-d9536b534209)
+                [10] [https://dev.to](https://dev.to/iamcymentho/mastering-distributed-tracing-with-serilog-and-seq-in-net-fp)
+                [11] [https://logmanager.com](https://logmanager.com/blog/log-management/log-file-analysis-tools/)
+                [12] [https://www.papertrail.com](https://www.papertrail.com/solution/tips/logging-in-docker-how-to-get-it-right/)
+                [13] [https://medium.com](https://medium.com/django-unleashed/get-visibility-into-your-docker-container-logs-with-grafana-loki-of-a-django-application-9584bddfe540)
+                [14] [https://oneuptime.com](https://oneuptime.com/blog/post/2026-01-30-centralized-logging-architecture/view)
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

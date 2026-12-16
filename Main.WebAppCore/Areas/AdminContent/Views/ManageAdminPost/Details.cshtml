@@ -1,0 +1,14 @@
+﻿@model AdminPostViewModel
+
+@{
+    ViewBag.Title = SharedLocalizer["ViewBagTitleEditPost"];
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.ExcludeHeader = true;
+}
+
+<div id="detailsAdminPostMainView" class="container">
+    @await Html.PartialAsync( "~/Areas/AdminContent/Views/ManageAdminPost/_DetailsContent.cshtml",Model )
+</div>
+
+@section scriptsapp {
+}

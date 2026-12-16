@@ -1,0 +1,85 @@
+﻿@model PanelViewModel
+
+<div class="panel container"
+     data-panel-position="@Model.PanelPosition"
+     data-page-id="@Model.PageID"
+     data-panel-id="@Model.PanelID"
+     draggable="true">
+
+    <h4 class="sub-title" draggable="false">
+          @Model.PanelTitle
+    </h4>
+   
+
+    <div class="row edit-post-parent panel-content" 
+         data-panel-id = "@Model.PanelID"
+         data-page-id = "@Model.PageID"
+         draggable="false">
+
+        @{
+            foreach ( var product in Model.ListPosts.ToList())
+            {
+                <div
+                     class="col-md-2 col-sm-2 col-lg-2 col-xs-2 card  edit-post-item"
+                     data-postorder="@product.ImageOrderID"
+                     data-panelpostid = "@product.PanelPostID"
+                     data-imageid = "@product.ImageFileID"
+                     data-postid = "@product.RootID"
+                     draggable="true">
+                           
+                    <a class="thumbnail only-image card-img-top" draggable="false">
+
+                        @if ( product.ImageFileContent != null )
+                        {
+
+                            @await Html.PartialAsync( "~/Areas/PageContent/Views/Pages/EditImages/_Image6X.cshtml", product )
+                                
+                        }
+                        else
+                        {
+
+                            @await Html.PartialAsync("~/Areas/PageContent/Views/Pages/EditImages/_Image6X.cshtml",product)
+                                    
+                        }
+
+                    </a>
+
+
+                    <div class="caption" 
+                         style="margin-bottom:10px;" 
+                         draggable="false">
+
+                        <h5 class="truncate text-bg-success card-title" 
+                            style="text-align:center;"
+                            draggable="false">
+
+                                @product.PostTitle
+
+                        </h5>
+
+                        <p class="fa-dollar text-info-emphasis card-text" 
+                            style="text-align:center;"
+                            draggable="false">
+
+                            @(product.Price?.ToString("F2") ?? string.Empty) Taka
+
+
+                        </p>
+
+                        <span style="vertical-align:middle;" draggable="false">
+
+                            <i class="fa fa-plus fa-fw" draggable="false"></i>
+
+                                CART
+
+                        </span>
+                        
+                    </div>
+
+                </div>
+            }
+        }
+
+    </div>
+
+</div>

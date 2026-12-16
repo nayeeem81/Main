@@ -1,0 +1,178 @@
+﻿@using Main.WebAppCore.Models
+@model AdminPostViewModel
+
+@{
+    ViewBag.Title = SharedLocalizer["ViewBagTitleNewPost"];
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.ExcludeHeader = true;
+    var PAGE_NAME = @Model.PageName;
+}
+
+<div id="newAdminPostMainView" class="container">
+    @await Html.PartialAsync( "~/Areas/AdminContent/Views/ManageAdminPost/_NewContent.cshtml",Model )
+</div>
+
+@section scriptsapp {
+
+    @await Html.PartialAsync("~/Views/Shared/_ValidationScriptsPartial.cshtml")
+
+<script>
+
+    
+
+    var  SUCCESS = "SUCCESS";
+            
+    var IMAGE_LOAD_SUCCESSFUL= "SUCCESSFULL!";
+
+    var imageLoadURL = '@Url.Action( "LoadImage","ManageAdminPost" )';
+
+    var imageUploadURL = '@Url.Action( "UploadImage","ManageAdminPost" )';
+
+    var removeImageShortContentURL = '@Url.Action("ImageRemove", "ManageAdminPost")?id=';
+
+    var notify = $.notify;
+
+    function LoadImageNewAdminContent() {
+        
+        $.ajax({
+                type: 'GET',
+                url: imageLoadURL,
+                dataType: 'html', // Tells jQuery to expect raw HTML string output from the partial view
+                success: function (htmlResult) {
+                    console.log(htmlResult);
+                    // htmlResult contains the compiled HTML markup of your "_Image" partial view
+        
+                    // Option A: Append the image markup to the bottom of the container
+                    $('#imageContainerDiv').append(htmlResult);
+
+                notify({
+                    type: 'success',
+                    message: '<strong><i class="fa fa-thumbs-up"></i>&nbsp;' + SUCCESS + '</strong> ' + IMAGE_LOAD_SUCCESSFUL,
+                    allow_dismiss: true,
+                    placement: {
+                        from: "top",
+                        align: "right"
+                    },
+                    delay: { show: 10, hide: 10 },
+                    template: '<div data-notify="container" class="col-xs-11 col-sm-3 alert alert-{0}" role="alert">' +
+                        '<button type="button" inert class="close" data-notify="dismiss">×</button>' +
+                        '<span data-notify="icon"></span>' +
+                        '<span data-notify="title">{1}</span>' +
+                        '<span data-notify="message">{2}</span>' +
+                        '</div>'
+                });
+            },
+            error: function (error) {
+                console.log(error);
+            }
+        });
+    }
+
+
+    $(document).ready(function () {
+
+        $("#myMainForm").valid();
+
+        $('#btnUpload').click ( function () {
+
+                var fileInput = $('#yourFileInputId')[0].files[0]; // Get the raw file object
+                var formData = new FormData();
+
+                // ⚠️ Crucial: The string key 'file' must EXACTLY match your C# parameter name: UploadImage(IFormFile file)
+                formData.append('file', fileInput);
+
+                // 2. Execute the AJAX request
+                $.ajax({
+                    url: imageUploadURL, // Update with your actual Area/Controller path
+                  type: 'POST',
+                  data: formData,
+                  processData: false,  // 🔍 REQUIRED: Prevents jQuery from transforming the FormData object
+                  contentType: false,  // 🔍 REQUIRED: Forces browser to set correct multipart/form-data boundary
+                  success: function (response) {
+                      if (response.success) {
+                          alert("Upload successful!");
+                          LoadImageNewAdminContent();
+                      } else {
+                          alert("Upload failed: " + response.message);
+                      }
+                  },
+                  error: function (xhr, status, error) {
+                      var errorResponse = xhr.responseJSON;
+                      if (errorResponse && errorResponse.message) {
+                          alert("Error: " + errorResponse.message);
+                      } else {
+                          alert("A critical system error occurred. Please try again.");
+                      }
+                  }
+        });
+        });
+
+           
+        document.getElementById("myMainForm").addEventListener("submit", function (e) 
+        {
+            e.preventDefault(); 
+
+            const form = e.target;
+
+            const formData = new FormData(form);
+             
+            fetch(form.action, 
+            {
+                method: 'POST',
+                credentials: 'same-origin',
+                body: formData
+            })
+            .then(response => {
+            
+                return response.json().then(data => {
+              
+                    console.log("Status Code:", response.status);
+                    console.log("JSON Data:", data);
+      
+                    if (response.status === 200)
+                    {
+                        window.location.href = data.urlGo;
+                    }
+                    else if (response.status === 400)
+                    {
+                        return;
+                    }
+                    return;
+                });
+
+            })
+            .catch(error => {
+                console.error("Network or parsing error:", error);
+                return;
+            } );
+        });
+
+
+        $(document).on("click", ".btn-remove-image", function () {
+
+            var that = this;
+
+            var id = $(that).data("id");
+
+            var rem = $(that).closest(".image-content");
+
+            $(rem).remove();
+
+            $.ajax({
+                url: removeImageShortContentURL + id,
+                type: 'DELETE',
+                dataType: 'json',
+                processData: false,
+                cache: false,
+                async: true,
+                success: function (response) {
+                    console.log(response);
+                },
+                error: function (error) {
+                    console.log(error);
+                }
+            });
+        });
+    });
+</script>
+}

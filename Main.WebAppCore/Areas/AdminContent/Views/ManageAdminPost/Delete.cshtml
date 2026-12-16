@@ -1,0 +1,67 @@
+﻿@using Main.Common.Models;
+@using Main.WebAppCore.Models;
+
+@model AdminPostViewModel
+
+@{
+    ViewBag.Title = "Delete Admin Post";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.ExcludeHeader = true;
+}
+
+<div class="container">
+    
+    <div id="newAdminPostContainerPartial" class="row card-form">
+
+        <div class="offset-3 col-6">
+
+            <div class="row">
+
+                <div class="col-sm-12 col-md-12 col-xs-12 col-lg-12">
+
+                    <h4 class="card-title all-caps">
+                        Are you sure, you want to delete this post?
+                    </h4>
+
+                </div>
+
+                <div class="col-sm-12 col-md-12 col-xs-12 col-lg-12 gap"></div>
+
+                <div data-label="Action" class="image-field col-md-12 col-xs-12 col-sm-12 col-lg-12">
+
+                    <a title="List Admin Content"
+                       class="dropdown-item dropdown-item-text icon-button"
+
+                       @* class="icon-button btn-lg flex link-dark" *@
+
+                       asp-area="AdminContent"
+                       asp-controller="ManageAdminPost"
+                       asp-action="Index">
+
+                            <i class="fa fa-list"></i>
+                            <span class="action-text">List</span>
+
+                    </a>
+
+                   <a title="Remove Admin Content"
+                       class="icon-button btn-lg flex link-dark"
+                       asp-area="AdminContent"
+                       asp-controller="ManageAdminPost"
+                       asp-action="DeleteContent"
+                       asp-route-id="@Model.AdminPostID"
+                       asp-route-fakeId="1">
+                            
+                            <i class="fa fa-trash"></i>
+                            <span class="action-text">Delete</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
