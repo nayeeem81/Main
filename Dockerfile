@@ -1,6 +1,7 @@
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
 
+# Copy renamed .csproj files into their existing folder paths
 COPY ["Main.WebAppCore/WebApp.SaasStore.csproj", "Main.WebAppCore/"]
 COPY ["Main.Services/Lib.Store.Services.csproj", "Main.Services/"]
 COPY ["Main.Infrastructure/Lib.Store.Data.Infrastructure.csproj", "Main.Infrastructure/"]
@@ -23,4 +24,5 @@ ENV ASPNETCORE_URLS=http://+:8080
 
 COPY --from=build /app/publish .
 COPY ["Main.Infrastructure/DatabaseContext/Seed Sql/SeedTenantProducts.sql", "./SeedData/SeedTenantProducts.sql"]
-ENTRYPOINT ["dotnet", "Main.WebAppCore.dll"]
+
+ENTRYPOINT ["dotnet", "WebApp.SaasStore.dll"]

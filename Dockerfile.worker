@@ -7,22 +7,22 @@ FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
 
 # Copy project files and restore dependencies
-COPY ["OutboxEmailSender.WorkerService/OutboxEmailSender.WorkerService.csproj", "OutboxEmailSender.WorkerService/"]
+COPY ["OutboxEmailSender.WorkerService/WorkerService.Store.EmailSender.csproj", "OutboxEmailSender.WorkerService/"]
 COPY ["Main.Services/Lib.Store.Services.csproj", "Main.Services/"]
 COPY ["Main.Infrastructure/Lib.Store.Data.Infrastructure.csproj", "Main.Infrastructure/"]
 COPY ["Main.Model/Lib.Store.DomainModel.csproj", "Main.Model/"]
 COPY ["Main.Common/Lib.Store.Common.csproj", "Main.Common/"]
 COPY ["ResourceLibrary/Lib.Store.ResourceLibrary.csproj", "ResourceLibrary/"]
 
-RUN dotnet restore "OutboxEmailSender.WorkerService/OutboxEmailSender.WorkerService.csproj"
+RUN dotnet restore "OutboxEmailSender.WorkerService/WorkerService.Store.EmailSender.csproj"
 
 # Copy remaining source code and publish
 COPY . .
 WORKDIR "/src/OutboxEmailSender.WorkerService"
-RUN dotnet publish "OutboxEmailSender.WorkerService.csproj" -c Release -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "WorkerService.Store.EmailSender.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
 # Copy published output to final runtime image
 FROM final AS runtime
 WORKDIR /app
 COPY --from=build /app/publish .
-ENTRYPOINT ["dotnet", "OutboxEmailSender.WorkerService.dll"]
+ENTRYPOINT ["dotnet", "WorkerService.Store.EmailSender.dll"]

@@ -127,6 +127,9 @@
     <File Path="index.html" />
     <File Path="site.css" />
   </Folder>
+  <Project Path="../certificate-provisioner/certificate-provisioner/certificate-provisioner.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="206188ac-afee-428f-9e74-b7916656bb10">
+    <Build Project="false" />
+  </Project>
   <Project Path="Main.Common/Lib.Store.Common.csproj" Id="9ec1bd43-fe89-42bc-b5eb-2cc7212b86ce" />
   <Project Path="Main.Documents/Help.Documents.csproj" Id="0f43212a-a987-4566-b7cb-6616d210aff0" />
   <Project Path="Main.Infrastructure/Lib.Store.Data.Infrastructure.csproj" Id="58cc4f58-1b5c-48a1-a7fc-c07e576d1ebf" />

@@ -1,16 +1,16 @@
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
 
-COPY ["MyDevelopers.Logging.Api/MyDevelopers.Logging.Api.csproj", "MyDevelopers.Logging.Api/"]
+COPY ["MyDevelopers.Logging.Api/WorkerService.Store.Logging.csproj", "MyDevelopers.Logging.Api/"]
 COPY ["Main.Common/Lib.Store.Common.csproj", "Main.Common/"]
 COPY ["Main.Model/Lib.Store.DomainModel.csproj", "Main.Model/"]
 COPY ["Main.Infrastructure/Lib.Store.Data.Infrastructure.csproj", "Main.Infrastructure/"]
 
-RUN dotnet restore "MyDevelopers.Logging.Api/MyDevelopers.Logging.Api.csproj"
+RUN dotnet restore "MyDevelopers.Logging.Api/WorkerService.Store.Logging.csproj"
 
 COPY . .
 WORKDIR "/src/MyDevelopers.Logging.Api"
-RUN dotnet publish "MyDevelopers.Logging.Api.csproj" -c Release -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "WorkerService.Store.Logging.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
 WORKDIR /app
@@ -19,4 +19,4 @@ EXPOSE 8080
 ENV ASPNETCORE_URLS=http://+:8080
 
 COPY --from=build /app/publish .
-ENTRYPOINT ["dotnet", "MyDevelopers.Logging.Api.dll"]
+ENTRYPOINT ["dotnet", "WorkerService.Store.Logging.dll"]
