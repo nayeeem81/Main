@@ -6,6 +6,7 @@
     <File Path="Dockerfile" />
     <File Path="Dockerfile.logging" />
     <File Path="Dockerfile.worker" />
+    <File Path="PublishCommandsHelp.txt" />
   </Folder>
   <Folder Name="/documents/">
     <File Path="Docs/CONTRIBUTING.md" />
