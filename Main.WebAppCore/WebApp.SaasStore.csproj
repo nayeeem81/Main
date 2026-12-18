@@ -81,11 +81,4 @@
 	  <Folder Include="wwwroot\TenantProducts\" />
 	</ItemGroup>
 
-	<ItemGroup>
-	  <None Include="..\Docs\README.md">
-	    <Pack>True</Pack>
-	    <PackagePath>\</PackagePath>
-	  </None>
-	</ItemGroup>
-
 </Project>
