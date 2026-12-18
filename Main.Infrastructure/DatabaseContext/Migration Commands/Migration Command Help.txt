@@ -1,13 +1,21 @@
 
-Add-Migration InitialCreateIdentity31 -Context Main.Infrastructure.DatabaseContext.IdentityAppDbContext
-
-Add-Migration InitialCreateTenant30 -Context Main.Infrastructure.DatabaseContext.TenantDbContext
-
-Add-Migration InitialCreateLog30 -Context Main.Infrastructure.DatabaseContext.LogDbContext
+Add-Migration InitialCreateIdentity1 -Context Main.Infrastructure.DatabaseContext.IdentityAppDbContext  -Project Lib.Store.Data.Infrastructure
+Add-Migration InitialCreateTenant1 -Context Main.Infrastructure.DatabaseContext.TenantDbContext  -Project Lib.Store.Data.Infrastructure
+Add-Migration InitialCreateLog1 -Context Main.Infrastructure.DatabaseContext.LogDbContext  -Project Lib.Store.Data.Infrastructure
 
 Update-Database -Context Main.Infrastructure.DatabaseContext.IdentityAppDbContext
 
 Update-Database -Context Main.Infrastructure.DatabaseContext.TenantDbContext
 
 Update-Database -Context Main.Infrastructure.DatabaseContext.LogDbContext
+
+
+namespace Main.Infrastructure.DatabaseContext;
+public class IdentityAppDbContext: IdentityDbContext<ApplicationUser>
+
+namespace Main.Infrastructure.DatabaseContext;
+public class LogDbContext: DbContext
+
+namespace Main.Infrastructure.DatabaseContext;
+public class TenantDbContext: DbContext
 

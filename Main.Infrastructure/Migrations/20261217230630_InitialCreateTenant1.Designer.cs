@@ -9,11 +9,11 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace Main.Infrastructure.Migrations.TenantDb
+namespace Lib.Store.Data.Infrastructure.Migrations
 {
     [DbContext(typeof(TenantDbContext))]
-    [Migration("20260822174642_InitialCreateTenant5")]
-    partial class InitialCreateTenant5
+    [Migration("20261217230630_InitialCreateTenant1")]
+    partial class InitialCreateTenant1
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -95,7 +95,7 @@ namespace Main.Infrastructure.Migrations.TenantDb
                         new
                         {
                             PageID = 4,
-                            EnumPublicPage = 10,
+                            EnumPublicPage = 8,
                             IsActive = true,
                             MyTenantId = new Guid("00000001-0000-0000-0000-000000000000"),
                             TenantCountry = 1
@@ -103,7 +103,7 @@ namespace Main.Infrastructure.Migrations.TenantDb
                         new
                         {
                             PageID = 5,
-                            EnumPublicPage = 6,
+                            EnumPublicPage = 4,
                             IsActive = true,
                             MyTenantId = new Guid("00000001-0000-0000-0000-000000000000"),
                             TenantCountry = 1
@@ -111,7 +111,7 @@ namespace Main.Infrastructure.Migrations.TenantDb
                         new
                         {
                             PageID = 6,
-                            EnumPublicPage = 7,
+                            EnumPublicPage = 5,
                             IsActive = true,
                             MyTenantId = new Guid("00000001-0000-0000-0000-000000000000"),
                             TenantCountry = 1
@@ -119,7 +119,7 @@ namespace Main.Infrastructure.Migrations.TenantDb
                         new
                         {
                             PageID = 7,
-                            EnumPublicPage = 8,
+                            EnumPublicPage = 6,
                             IsActive = true,
                             MyTenantId = new Guid("00000001-0000-0000-0000-000000000000"),
                             TenantCountry = 1
@@ -135,7 +135,7 @@ namespace Main.Infrastructure.Migrations.TenantDb
                         new
                         {
                             PageID = 9,
-                            EnumPublicPage = 9,
+                            EnumPublicPage = 7,
                             IsActive = true,
                             MyTenantId = new Guid("00000001-0000-0000-0000-000000000000"),
                             TenantCountry = 1
@@ -159,7 +159,7 @@ namespace Main.Infrastructure.Migrations.TenantDb
                         new
                         {
                             PageID = 13,
-                            EnumPublicPage = 10,
+                            EnumPublicPage = 8,
                             IsActive = true,
                             MyTenantId = new Guid("00000002-0000-0000-0000-000000000000"),
                             TenantCountry = 1
@@ -167,7 +167,7 @@ namespace Main.Infrastructure.Migrations.TenantDb
                         new
                         {
                             PageID = 14,
-                            EnumPublicPage = 6,
+                            EnumPublicPage = 4,
                             IsActive = true,
                             MyTenantId = new Guid("00000002-0000-0000-0000-000000000000"),
                             TenantCountry = 1
@@ -175,7 +175,7 @@ namespace Main.Infrastructure.Migrations.TenantDb
                         new
                         {
                             PageID = 15,
-                            EnumPublicPage = 7,
+                            EnumPublicPage = 5,
                             IsActive = true,
                             MyTenantId = new Guid("00000002-0000-0000-0000-000000000000"),
                             TenantCountry = 1
@@ -183,7 +183,7 @@ namespace Main.Infrastructure.Migrations.TenantDb
                         new
                         {
                             PageID = 16,
-                            EnumPublicPage = 8,
+                            EnumPublicPage = 6,
                             IsActive = true,
                             MyTenantId = new Guid("00000002-0000-0000-0000-000000000000"),
                             TenantCountry = 1
@@ -199,7 +199,7 @@ namespace Main.Infrastructure.Migrations.TenantDb
                         new
                         {
                             PageID = 18,
-                            EnumPublicPage = 9,
+                            EnumPublicPage = 7,
                             IsActive = true,
                             MyTenantId = new Guid("00000002-0000-0000-0000-000000000000"),
                             TenantCountry = 1
@@ -477,14 +477,13 @@ namespace Main.Infrastructure.Migrations.TenantDb
                     b.Property<int>("PageID")
                         .HasColumnType("int");
 
-                    b.Property<int>("PanelPosition")
+                    b.Property<int?>("PanelPosition")
                         .HasColumnType("int");
 
                     b.Property<int>("PanelTemplate")
                         .HasColumnType("int");
 
                     b.Property<string>("PanelTitle")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("TenantContinent")
@@ -509,6 +508,9 @@ namespace Main.Infrastructure.Migrations.TenantDb
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PostID"));
+
+                    b.Property<int?>("CategoryID")
+                        .HasColumnType("int");
 
                     b.Property<string>("CreatedBy")
                         .HasColumnType("nvarchar(max)");
@@ -553,7 +555,13 @@ namespace Main.Infrastructure.Migrations.TenantDb
                         .IsRequired()
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<string>("ProductOwner")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("RootID")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SubCategoryID")
                         .HasColumnType("int");
 
                     b.Property<string>("TenantContinent")
@@ -563,11 +571,9 @@ namespace Main.Infrastructure.Migrations.TenantDb
                         .HasColumnType("int");
 
                     b.Property<string>("Title")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("WebsiteUrl")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("PostID");
@@ -622,6 +628,9 @@ namespace Main.Infrastructure.Migrations.TenantDb
                     b.Property<Guid>("MyTenantId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("NameTag")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("PostType")
                         .HasColumnType("int");
 
@@ -633,12 +642,12 @@ namespace Main.Infrastructure.Migrations.TenantDb
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("ProductOwner")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<decimal?>("SaleCommission")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
-
-                    b.Property<string>("SearchTag")
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("SubCategoryID")
                         .HasColumnType("int");
@@ -730,12 +739,11 @@ namespace Main.Infrastructure.Migrations.TenantDb
                     b.Property<DateTime?>("DeletedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("FiePath")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<byte[]>("FileContent")
                         .HasColumnType("varbinary(max)");
+
+                    b.Property<string>("FilePath")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");

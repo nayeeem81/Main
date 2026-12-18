@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace Main.Infrastructure.Migrations
+namespace Lib.Store.Data.Infrastructure.Migrations
 {
     [DbContext(typeof(IdentityAppDbContext))]
     partial class IdentityAppDbContextModelSnapshot : ModelSnapshot
@@ -94,13 +94,13 @@ namespace Main.Infrastructure.Migrations
                         {
                             Id = "00000003-0000-0000-0000-000000000000",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "e688567b-42b4-4ee4-8f01-d0002e334cee",
+                            ConcurrencyStamp = "832251a8-6ae7-4ca6-82ad-facf708189ff",
                             Email = "admin@system.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            PasswordHash = "AQAAAAIAAYagAAAAEMOyS2QF+2L15yOnjA9jZp8M+QJhdH0/fKpGF1gd+6x0Fe6iXgaiuLWqB0Nj3VlIzQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEFYio+6p1PyRDSvCWl7jE5Mm0h+ppfUwSCigcHir1/XxjH2MY2bOAWX5LHghh3BhUA==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "6b8d2d60-26b3-4965-b4a8-da1fd22b77c8",
+                            SecurityStamp = "0615847a-2289-402d-9b43-9fefd050c151",
                             TwoFactorEnabled = false,
                             UserName = "admin@system.com"
                         },
@@ -108,13 +108,13 @@ namespace Main.Infrastructure.Migrations
                         {
                             Id = "00000004-0000-0000-0000-000000000000",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "6ed1a8e6-ec1b-4001-a20c-cfde693ecd2b",
+                            ConcurrencyStamp = "04093a9a-3d17-48d8-a9fd-dec275f79c2e",
                             Email = "tenant1.admin@test.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            PasswordHash = "AQAAAAIAAYagAAAAELxUQ0R/68QrKx2f+u1GFdLoou93VJ2StBTa8GQi2rDVZIMe1RD+MOB3kBz2Airzqg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAECqITagLXGMMb4fNXHbiaC1JNgftGKcio7atFDFAr3RSP071LBXASWVrF7AMvvYhXQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "bc970dec-b138-43e7-8a61-d1911874b2c1",
+                            SecurityStamp = "a1e8f394-e2d2-4faf-832f-4be29c7d8052",
                             TwoFactorEnabled = false,
                             UserName = "tenant1.admin@test.com"
                         },
@@ -122,13 +122,13 @@ namespace Main.Infrastructure.Migrations
                         {
                             Id = "00000005-0000-0000-0000-000000000000",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "01825c7f-83d7-4313-a924-51f5065fca47",
+                            ConcurrencyStamp = "02b2cbbd-eec4-4828-ba30-af670a9d6120",
                             Email = "tenant1.manager@test.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            PasswordHash = "AQAAAAIAAYagAAAAEB/seyuHyBJ3XSTFDUwIyBZXGjFNCzWxoG3KwAeCR2ryRkHoM/LlElU1RpqLO2jQvg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEElIcsRJn1H4liAD38xs9vbztnQlhrulv7sZkJGx/AQrjVOp4xJ+ghlz1owdk2OUpg==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "61d990c3-4cdc-4153-acbe-26e978bd2157",
+                            SecurityStamp = "633f21e4-c10d-4d41-88ca-63e269346c02",
                             TwoFactorEnabled = false,
                             UserName = "tenant1.manager@test.com"
                         },
@@ -136,13 +136,13 @@ namespace Main.Infrastructure.Migrations
                         {
                             Id = "00000006-0000-0000-0000-000000000000",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "1caaae72-7417-4110-a3ae-4ffcfab471d2",
+                            ConcurrencyStamp = "a8c7331f-ce33-467c-9b12-c5b3a440b439",
                             Email = "tenant1.member@test.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            PasswordHash = "AQAAAAIAAYagAAAAEIZ2YTF8yOB5gLUgqPesK2P2EZUIdZDHr0Og2YUgvFtftA8IgTKmnZFjN8hNLBBKoQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEAuEDLlC1MT9v75d4yMXSZbQEKjyfONnwBut1NbOY2AyMGv3QkLfDbZF7afQ87yb8w==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "23d51ad4-5e12-4c24-96ec-d00531314c83",
+                            SecurityStamp = "be3ba2e8-d0b0-42f6-b335-85c847e6d8b8",
                             TwoFactorEnabled = false,
                             UserName = "tenant1.member@test.com"
                         },
@@ -150,13 +150,13 @@ namespace Main.Infrastructure.Migrations
                         {
                             Id = "00000007-0000-0000-0000-000000000000",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "22b7ec05-6e1d-47fd-b7f7-a3fad81f6b3d",
+                            ConcurrencyStamp = "ff229495-2a6d-4f5f-8e13-a6ecf722e813",
                             Email = "tenant2.admin@test.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            PasswordHash = "AQAAAAIAAYagAAAAEBNeA+i9X/m3qPmn1RtKkGjh53aA1BvckGFBOOMKli4eE5Ci1L5IM+oYQKNHT5OFTw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOJPhJ+z42kjsVTT4OcTtUR2Ci6SQax88ovHvr9Xf3c59lrhBxrVOiWTH9fcImp9JQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "d895dfdc-ef90-46b4-8c12-27f51abc3b67",
+                            SecurityStamp = "17239035-ad74-4b06-8048-60f305f714a5",
                             TwoFactorEnabled = false,
                             UserName = "tenant2.admin@test.com"
                         },
@@ -164,13 +164,13 @@ namespace Main.Infrastructure.Migrations
                         {
                             Id = "00000008-0000-0000-0000-000000000000",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "e58ff810-e76f-404b-9686-1abc8e6b155f",
+                            ConcurrencyStamp = "5d18d95e-2076-490c-ace8-5ebd0644656d",
                             Email = "tenant2.manager@test.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            PasswordHash = "AQAAAAIAAYagAAAAEAjfPUQax6y535Ewsj0sp1YXNKg15W0r0WBBy2ptxdA1reyww0zq0otCI2kkmsvWjA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEAwo3G6hc9HyTY6swDMs3MgCQ7QlSpqr2FS4k0aIQ1lKl40KFCMZyHYNcX9gCD432w==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "4a00716b-b27a-45f9-81d5-9b9ff470dcfe",
+                            SecurityStamp = "0ffa330e-43cd-48da-ad48-418ccf02f5a1",
                             TwoFactorEnabled = false,
                             UserName = "tenant2.manager@test.com"
                         },
@@ -178,13 +178,13 @@ namespace Main.Infrastructure.Migrations
                         {
                             Id = "00000009-0000-0000-0000-000000000000",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "e9b920ba-c003-4723-904d-2880604fd8e5",
+                            ConcurrencyStamp = "d5a66159-db0e-443c-9422-d740658f3459",
                             Email = "tenant2.member@test.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            PasswordHash = "AQAAAAIAAYagAAAAENAs8foQg49AMTbX73V2zuYGWinPZjyuGES5gaHMJE0VeV6SnADI89PC4BRG2uJh+g==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEEb+A9uXGDbeIjF5gTLhaijB6B0/eMHv3fpG6xRt9bb2O4VLZTH6R7WlXgTw65li8w==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "7a68c69d-9992-497f-9141-0895ab3268ee",
+                            SecurityStamp = "5ab65448-547c-446b-b1d6-60be4cea5090",
                             TwoFactorEnabled = false,
                             UserName = "tenant2.member@test.com"
                         },
@@ -192,13 +192,13 @@ namespace Main.Infrastructure.Migrations
                         {
                             Id = "0000000a-0000-0000-0000-000000000000",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "7982e360-5a8a-41cc-a707-7424b6ff6817",
+                            ConcurrencyStamp = "b9260775-e6cb-4d5c-b5ab-2123cd196125",
                             Email = "finearts@test.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            PasswordHash = "AQAAAAIAAYagAAAAEFBwJeLAi+XquqcyIUJgXGUADDQm3A/lzq5s+tpyYUwbIFmFBJKeQtvthRmRVX7KeQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOpLZQmI/3arW1r256iEcqn8KEjm9d7gGJ4ONo+lko8g368izgjBzeukxnzRIJgP2Q==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "845e4085-dd2e-49f1-8c0f-ad988c0fd2ab",
+                            SecurityStamp = "5513e5cb-9bbb-48c7-9ba6-36717ada68b0",
                             TwoFactorEnabled = false,
                             UserName = "finearts@test.com"
                         },
@@ -206,13 +206,13 @@ namespace Main.Infrastructure.Migrations
                         {
                             Id = "0000000b-0000-0000-0000-000000000000",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "c5074fb5-80b6-4b70-95d9-bebe863f172c",
+                            ConcurrencyStamp = "fd3217e1-f3e3-4709-8062-8fd6a758823a",
                             Email = "lifestyles@test.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
-                            PasswordHash = "AQAAAAIAAYagAAAAEDD8A78kFSaf8wr9Bon661smKx1xhboig+74zqgC2snvulQjTy8Zr4G6vkoZeIAXZQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEMjXLLN8zI+D/pqlcpfZNS1BFhizYUtUd5ynojU8zFW3U8rCOdhKQMzyaSGnkOupEg==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "b214ce2c-af1a-4dd4-a68b-403335cc38f8",
+                            SecurityStamp = "481d905d-41a8-4f1b-b0a0-82700647276a",
                             TwoFactorEnabled = false,
                             UserName = "lifestyles@test.com"
                         });

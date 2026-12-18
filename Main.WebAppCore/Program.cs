@@ -76,7 +76,12 @@ _ = builder.Services.AddOutputCache ();
 
 var app = builder.Build();
 
-await DatabaseInitializer.InitializeAndSeedAsync (app.Services);
+if ( args.Contains ("--seed-only") )
+{
+    await DatabaseInitializer.InitializeAndSeedAsync (app.Services);
+    return;
+}
+
 
 var forwardedHeadersOptions = new ForwardedHeadersOptions
 {

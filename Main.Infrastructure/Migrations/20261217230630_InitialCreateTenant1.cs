@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
 
-namespace Main.Infrastructure.Migrations.TenantDb
+namespace Lib.Store.Data.Infrastructure.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreateTenant1 : Migration
@@ -98,13 +98,14 @@ namespace Main.Infrastructure.Migrations.TenantDb
                         .Annotation("SqlServer:Identity", "1, 1"),
                     PostType = table.Column<int>(type: "int", nullable: false),
                     ProductName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ProductOwner = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Description = table.Column<string>(type: "nvarchar(4000)", maxLength: 4000, nullable: true),
                     CategoryID = table.Column<int>(type: "int", nullable: true),
                     SubCategoryID = table.Column<int>(type: "int", nullable: true),
                     Price = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: true),
                     Discount = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: true),
                     SaleCommission = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: true),
-                    SearchTag = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    NameTag = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     TenantContinent = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     MyTenantId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     TenantCountry = table.Column<int>(type: "int", nullable: true),
@@ -188,8 +189,8 @@ namespace Main.Infrastructure.Migrations.TenantDb
                 {
                     PanelID = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    PanelPosition = table.Column<int>(type: "int", nullable: false),
-                    PanelTitle = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    PanelPosition = table.Column<int>(type: "int", nullable: true),
+                    PanelTitle = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     PanelTemplate = table.Column<int>(type: "int", nullable: false),
                     PageID = table.Column<int>(type: "int", nullable: false),
                     TenantContinent = table.Column<string>(type: "nvarchar(max)", nullable: true),
@@ -251,7 +252,7 @@ namespace Main.Infrastructure.Migrations.TenantDb
                     ProductImageFileID = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     FileContent = table.Column<byte[]>(type: "varbinary(max)", nullable: true),
-                    FiePath = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    FilePath = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ProductID = table.Column<int>(type: "int", nullable: false),
                     TenantContinent = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     MyTenantId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
@@ -284,11 +285,14 @@ namespace Main.Infrastructure.Migrations.TenantDb
                     Order = table.Column<int>(type: "int", nullable: true),
                     EnumPostType = table.Column<int>(type: "int", nullable: false),
                     RootID = table.Column<int>(type: "int", nullable: false),
+                    CategoryID = table.Column<int>(type: "int", nullable: true),
+                    SubCategoryID = table.Column<int>(type: "int", nullable: true),
                     FileContent = table.Column<byte[]>(type: "varbinary(max)", nullable: true),
                     FilePath = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Title = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Title = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ProductOwner = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Price = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    WebsiteUrl = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    WebsiteUrl = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     PanelID = table.Column<int>(type: "int", nullable: false),
                     TenantContinent = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     MyTenantId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
@@ -319,20 +323,20 @@ namespace Main.Infrastructure.Migrations.TenantDb
                 {
                     { 2, null, null, null, null, 1, true, null, null, new Guid("00000001-0000-0000-0000-000000000000"), null, 1 },
                     { 3, null, null, null, null, 3, true, null, null, new Guid("00000001-0000-0000-0000-000000000000"), null, 1 },
-                    { 4, null, null, null, null, 10, true, null, null, new Guid("00000001-0000-0000-0000-000000000000"), null, 1 },
-                    { 5, null, null, null, null, 6, true, null, null, new Guid("00000001-0000-0000-0000-000000000000"), null, 1 },
-                    { 6, null, null, null, null, 7, true, null, null, new Guid("00000001-0000-0000-0000-000000000000"), null, 1 },
-                    { 7, null, null, null, null, 8, true, null, null, new Guid("00000001-0000-0000-0000-000000000000"), null, 1 },
+                    { 4, null, null, null, null, 8, true, null, null, new Guid("00000001-0000-0000-0000-000000000000"), null, 1 },
+                    { 5, null, null, null, null, 4, true, null, null, new Guid("00000001-0000-0000-0000-000000000000"), null, 1 },
+                    { 6, null, null, null, null, 5, true, null, null, new Guid("00000001-0000-0000-0000-000000000000"), null, 1 },
+                    { 7, null, null, null, null, 6, true, null, null, new Guid("00000001-0000-0000-0000-000000000000"), null, 1 },
                     { 8, null, null, null, null, 2, true, null, null, new Guid("00000001-0000-0000-0000-000000000000"), null, 1 },
-                    { 9, null, null, null, null, 9, true, null, null, new Guid("00000001-0000-0000-0000-000000000000"), null, 1 },
+                    { 9, null, null, null, null, 7, true, null, null, new Guid("00000001-0000-0000-0000-000000000000"), null, 1 },
                     { 11, null, null, null, null, 1, true, null, null, new Guid("00000002-0000-0000-0000-000000000000"), null, 1 },
                     { 12, null, null, null, null, 3, true, null, null, new Guid("00000002-0000-0000-0000-000000000000"), null, 1 },
-                    { 13, null, null, null, null, 10, true, null, null, new Guid("00000002-0000-0000-0000-000000000000"), null, 1 },
-                    { 14, null, null, null, null, 6, true, null, null, new Guid("00000002-0000-0000-0000-000000000000"), null, 1 },
-                    { 15, null, null, null, null, 7, true, null, null, new Guid("00000002-0000-0000-0000-000000000000"), null, 1 },
-                    { 16, null, null, null, null, 8, true, null, null, new Guid("00000002-0000-0000-0000-000000000000"), null, 1 },
+                    { 13, null, null, null, null, 8, true, null, null, new Guid("00000002-0000-0000-0000-000000000000"), null, 1 },
+                    { 14, null, null, null, null, 4, true, null, null, new Guid("00000002-0000-0000-0000-000000000000"), null, 1 },
+                    { 15, null, null, null, null, 5, true, null, null, new Guid("00000002-0000-0000-0000-000000000000"), null, 1 },
+                    { 16, null, null, null, null, 6, true, null, null, new Guid("00000002-0000-0000-0000-000000000000"), null, 1 },
                     { 17, null, null, null, null, 2, true, null, null, new Guid("00000002-0000-0000-0000-000000000000"), null, 1 },
-                    { 18, null, null, null, null, 9, true, null, null, new Guid("00000002-0000-0000-0000-000000000000"), null, 1 }
+                    { 18, null, null, null, null, 7, true, null, null, new Guid("00000002-0000-0000-0000-000000000000"), null, 1 }
                 });
 
             migrationBuilder.CreateIndex(

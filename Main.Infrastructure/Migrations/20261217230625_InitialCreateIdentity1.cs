@@ -5,10 +5,10 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
 
-namespace Main.Infrastructure.Migrations
+namespace Lib.Store.Data.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreateIdentity2 : Migration
+    public partial class InitialCreateIdentity1 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -53,6 +53,35 @@ namespace Main.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "EmailOutboxMessage",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    ReceiverEmail = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Subject = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Body = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreatedOnUtc = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    ProcessedOnUtc = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    Error = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    RetryCount = table.Column<int>(type: "int", nullable: false),
+                    TenantContinent = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    MyTenantId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    TenantCountry = table.Column<int>(type: "int", nullable: true),
+                    CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ModifiedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    DeletedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    ModifiedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    DeletedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_EmailOutboxMessage", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Tenants",
                 columns: table => new
                 {
@@ -60,6 +89,7 @@ namespace Main.Infrastructure.Migrations
                     TenantName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     HostType = table.Column<int>(type: "int", nullable: false),
                     Host = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    StoreType = table.Column<int>(type: "int", nullable: false),
                     SecretKey = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ModifiedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
@@ -222,41 +252,6 @@ namespace Main.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "EmailOutboxMessages",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    ReceiverEmail = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Subject = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Body = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    CreatedOnUtc = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    ProcessedOnUtc = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    Error = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    RetryCount = table.Column<int>(type: "int", nullable: false),
-                    TenantId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ModifiedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    DeletedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ModifiedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DeletedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    IsActive = table.Column<bool>(type: "bit", nullable: false),
-                    TenantCountry = table.Column<int>(type: "int", nullable: true),
-                    TenantContinent = table.Column<string>(type: "nvarchar(max)", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_EmailOutboxMessages", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_EmailOutboxMessages_Tenants_TenantId",
-                        column: x => x.TenantId,
-                        principalTable: "Tenants",
-                        principalColumn: "TenantId",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "TenantInvitations",
                 columns: table => new
                 {
@@ -402,8 +397,8 @@ namespace Main.Infrastructure.Migrations
                 columns: new[] { "Id", "ConcurrencyStamp", "Name", "NormalizedName" },
                 values: new object[,]
                 {
-                    { "00000003-0000-0000-0000-000000000000", null, "GlobalAdmin", "GLOBALADMIN" },
-                    { "00000004-0000-0000-0000-000000000000", null, "User", "USER" }
+                    { "00000013-0000-0000-0000-000000000000", null, "GlobalAdmin", "GLOBALADMIN" },
+                    { "00000014-0000-0000-0000-000000000000", null, "User", "USER" }
                 });
 
             migrationBuilder.InsertData(
@@ -411,22 +406,26 @@ namespace Main.Infrastructure.Migrations
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
                 values: new object[,]
                 {
-                    { "00000005-0000-0000-0000-000000000000", 0, "3a647a6a-41cd-4631-96e0-ac8caca9a3b4", "admin@system.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEPe0AxjSD5m+CwWKTAmWeBEaAxfiHLZ3qabsGGeJfLKqkSMRJF48Tjqj1ERiz7/VjQ==", null, false, "456bc34d-94a5-458f-a3cf-ce012357b19b", false, "admin@system.com" },
-                    { "00000006-0000-0000-0000-000000000000", 0, "205b23bc-f10a-4076-95c5-e36a1f9766ed", "tenant1.admin@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEJD26vrTt7gdtKGW8SRhAkQuhc8MMXpWoLCmW8KzeC0AGm2Y6Gj9F2q9O8PSIoGJyw==", null, false, "18f7c858-6cf8-4ca3-9131-6f9a72d2778a", false, "tenant1.admin@test.com" },
-                    { "00000007-0000-0000-0000-000000000000", 0, "c238508b-9db7-4f45-a901-c770b0b3c4d7", "tenant1.manager@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAELSn4LzVTt3oAmXHbzvew3sAnygjllAGaGGPMzQML2K4GXfKtTbf3ky5Ic31cO5LUw==", null, false, "ce8b49c9-2be4-4eec-98be-f339caf20683", false, "tenant1.manager@test.com" },
-                    { "00000008-0000-0000-0000-000000000000", 0, "3d0ef75e-31e2-488e-b7a9-f0e0671beabd", "tenant1.member@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAENj2A53JYqQIJKIk4GZOaWeuqZUwjpyVaiUBJlPtqTzujdaKXMPGhW2Bswp993Qt0Q==", null, false, "7ac06105-c461-4593-84e1-ba1d5bc16e26", false, "tenant1.member@test.com" },
-                    { "00000009-0000-0000-0000-000000000000", 0, "6ed50515-269d-44b7-ac89-bd0b2e6add9d", "tenant2.admin@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEHfGt/xCZjgd64v8mZnwjn12zvxqxEZxC8p9csW9TQ0ezBNycroDZSBqp+1RYUELpA==", null, false, "1385894c-de9f-4a96-a644-f64e43b2452d", false, "tenant2.admin@test.com" },
-                    { "0000000a-0000-0000-0000-000000000000", 0, "abadc0c7-d95b-4bb1-a0e5-e0582eb1c1d6", "tenant2.manager@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEArKIUvaYWAPNiymQG/OrY8QO2202Usr93OgovhNQPqNga/Oj3f8HxHa1ua2iZDzlw==", null, false, "c1c27862-127e-4c79-9568-8a7b08e0f046", false, "tenant2.manager@test.com" },
-                    { "0000000b-0000-0000-0000-000000000000", 0, "a20f8f6d-2ae8-4d59-a504-f8c201e128d3", "tenant2.member@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEF7zZbAwVddUPJA5KyIy01g53t/RxvqHRSYq6TflDdFsO54sGJmzn4CJPH+J3IC2sg==", null, false, "7a2c4869-abe8-46f1-9bd3-5c3d33cb3573", false, "tenant2.member@test.com" }
+                    { "00000003-0000-0000-0000-000000000000", 0, "832251a8-6ae7-4ca6-82ad-facf708189ff", "admin@system.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEFYio+6p1PyRDSvCWl7jE5Mm0h+ppfUwSCigcHir1/XxjH2MY2bOAWX5LHghh3BhUA==", null, false, "0615847a-2289-402d-9b43-9fefd050c151", false, "admin@system.com" },
+                    { "00000004-0000-0000-0000-000000000000", 0, "04093a9a-3d17-48d8-a9fd-dec275f79c2e", "tenant1.admin@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAECqITagLXGMMb4fNXHbiaC1JNgftGKcio7atFDFAr3RSP071LBXASWVrF7AMvvYhXQ==", null, false, "a1e8f394-e2d2-4faf-832f-4be29c7d8052", false, "tenant1.admin@test.com" },
+                    { "00000005-0000-0000-0000-000000000000", 0, "02b2cbbd-eec4-4828-ba30-af670a9d6120", "tenant1.manager@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEElIcsRJn1H4liAD38xs9vbztnQlhrulv7sZkJGx/AQrjVOp4xJ+ghlz1owdk2OUpg==", null, false, "633f21e4-c10d-4d41-88ca-63e269346c02", false, "tenant1.manager@test.com" },
+                    { "00000006-0000-0000-0000-000000000000", 0, "a8c7331f-ce33-467c-9b12-c5b3a440b439", "tenant1.member@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEAuEDLlC1MT9v75d4yMXSZbQEKjyfONnwBut1NbOY2AyMGv3QkLfDbZF7afQ87yb8w==", null, false, "be3ba2e8-d0b0-42f6-b335-85c847e6d8b8", false, "tenant1.member@test.com" },
+                    { "00000007-0000-0000-0000-000000000000", 0, "ff229495-2a6d-4f5f-8e13-a6ecf722e813", "tenant2.admin@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEOJPhJ+z42kjsVTT4OcTtUR2Ci6SQax88ovHvr9Xf3c59lrhBxrVOiWTH9fcImp9JQ==", null, false, "17239035-ad74-4b06-8048-60f305f714a5", false, "tenant2.admin@test.com" },
+                    { "00000008-0000-0000-0000-000000000000", 0, "5d18d95e-2076-490c-ace8-5ebd0644656d", "tenant2.manager@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEAwo3G6hc9HyTY6swDMs3MgCQ7QlSpqr2FS4k0aIQ1lKl40KFCMZyHYNcX9gCD432w==", null, false, "0ffa330e-43cd-48da-ad48-418ccf02f5a1", false, "tenant2.manager@test.com" },
+                    { "00000009-0000-0000-0000-000000000000", 0, "d5a66159-db0e-443c-9422-d740658f3459", "tenant2.member@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEEb+A9uXGDbeIjF5gTLhaijB6B0/eMHv3fpG6xRt9bb2O4VLZTH6R7WlXgTw65li8w==", null, false, "5ab65448-547c-446b-b1d6-60be4cea5090", false, "tenant2.member@test.com" },
+                    { "0000000a-0000-0000-0000-000000000000", 0, "b9260775-e6cb-4d5c-b5ab-2123cd196125", "finearts@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEOpLZQmI/3arW1r256iEcqn8KEjm9d7gGJ4ONo+lko8g368izgjBzeukxnzRIJgP2Q==", null, false, "5513e5cb-9bbb-48c7-9ba6-36717ada68b0", false, "finearts@test.com" },
+                    { "0000000b-0000-0000-0000-000000000000", 0, "fd3217e1-f3e3-4709-8062-8fd6a758823a", "lifestyles@test.com", true, false, null, null, null, "AQAAAAIAAYagAAAAEMjXLLN8zI+D/pqlcpfZNS1BFhizYUtUd5ynojU8zFW3U8rCOdhKQMzyaSGnkOupEg==", null, false, "481d905d-41a8-4f1b-b0a0-82700647276a", false, "lifestyles@test.com" }
                 });
 
             migrationBuilder.InsertData(
                 table: "Tenants",
-                columns: new[] { "TenantId", "CreatedBy", "CreatedDate", "DeletedBy", "DeletedDate", "Host", "HostType", "IsActive", "ModifiedBy", "ModifiedDate", "SecretKey", "TenantContinent", "TenantCountry", "TenantName" },
+                columns: new[] { "TenantId", "CreatedBy", "CreatedDate", "DeletedBy", "DeletedDate", "Host", "HostType", "IsActive", "ModifiedBy", "ModifiedDate", "SecretKey", "StoreType", "TenantContinent", "TenantCountry", "TenantName" },
                 values: new object[,]
                 {
-                    { new Guid("00000001-0000-0000-0000-000000000000"), null, null, null, null, "tenant1", 0, true, null, null, null, null, null, "Tenant 1" },
-                    { new Guid("00000002-0000-0000-0000-000000000000"), null, null, null, null, "tenant2", 0, true, null, null, null, null, null, "Tenant 2" }
+                    { new Guid("00000001-0000-0000-0000-000000000000"), null, null, null, null, "tenant1", 1, true, null, null, null, 6, "Asia", 1, "Tenant 1 (Finearts: Collections)" },
+                    { new Guid("00000002-0000-0000-0000-000000000000"), null, null, null, null, "tenant2", 1, true, null, null, null, 5, "Asia", 1, "Tenant 2 (Finearts: Crafts)" },
+                    { new Guid("00000011-0000-0000-0000-000000000000"), null, null, null, null, "finearts", 1, true, null, null, null, 2, "Asia", 1, "Tenant 3 (Finearts: Arts)" },
+                    { new Guid("00000012-0000-0000-0000-000000000000"), null, null, null, null, "lifestyles", 1, true, null, null, null, 1, "Asia", 1, "Tenant 4 (LifeStyles)" }
                 });
 
             migrationBuilder.InsertData(
@@ -434,13 +433,15 @@ namespace Main.Infrastructure.Migrations
                 columns: new[] { "RoleId", "UserId" },
                 values: new object[,]
                 {
-                    { "00000003-0000-0000-0000-000000000000", "00000005-0000-0000-0000-000000000000" },
-                    { "00000004-0000-0000-0000-000000000000", "00000006-0000-0000-0000-000000000000" },
-                    { "00000004-0000-0000-0000-000000000000", "00000007-0000-0000-0000-000000000000" },
-                    { "00000004-0000-0000-0000-000000000000", "00000008-0000-0000-0000-000000000000" },
-                    { "00000004-0000-0000-0000-000000000000", "00000009-0000-0000-0000-000000000000" },
-                    { "00000004-0000-0000-0000-000000000000", "0000000a-0000-0000-0000-000000000000" },
-                    { "00000004-0000-0000-0000-000000000000", "0000000b-0000-0000-0000-000000000000" }
+                    { "00000013-0000-0000-0000-000000000000", "00000003-0000-0000-0000-000000000000" },
+                    { "00000014-0000-0000-0000-000000000000", "00000004-0000-0000-0000-000000000000" },
+                    { "00000014-0000-0000-0000-000000000000", "00000005-0000-0000-0000-000000000000" },
+                    { "00000014-0000-0000-0000-000000000000", "00000006-0000-0000-0000-000000000000" },
+                    { "00000014-0000-0000-0000-000000000000", "00000007-0000-0000-0000-000000000000" },
+                    { "00000014-0000-0000-0000-000000000000", "00000008-0000-0000-0000-000000000000" },
+                    { "00000014-0000-0000-0000-000000000000", "00000009-0000-0000-0000-000000000000" },
+                    { "00000014-0000-0000-0000-000000000000", "0000000a-0000-0000-0000-000000000000" },
+                    { "00000014-0000-0000-0000-000000000000", "0000000b-0000-0000-0000-000000000000" }
                 });
 
             migrationBuilder.InsertData(
@@ -448,12 +449,14 @@ namespace Main.Infrastructure.Migrations
                 columns: new[] { "TenantUserRoleId", "CreatedBy", "CreatedDate", "DeletedBy", "DeletedDate", "IsActive", "ModifiedBy", "ModifiedDate", "TenantContinent", "TenantCountry", "TenantId", "TenantRole", "UserId" },
                 values: new object[,]
                 {
-                    { 2, null, null, null, null, true, null, null, null, 1, new Guid("00000001-0000-0000-0000-000000000000"), "Admin", "00000006-0000-0000-0000-000000000000" },
-                    { 3, null, null, null, null, true, null, null, null, 1, new Guid("00000001-0000-0000-0000-000000000000"), "Manager", "00000007-0000-0000-0000-000000000000" },
-                    { 4, null, null, null, null, true, null, null, null, 1, new Guid("00000001-0000-0000-0000-000000000000"), "Member", "00000008-0000-0000-0000-000000000000" },
-                    { 5, null, null, null, null, true, null, null, null, 1, new Guid("00000002-0000-0000-0000-000000000000"), "Admin", "00000009-0000-0000-0000-000000000000" },
-                    { 6, null, null, null, null, true, null, null, null, 1, new Guid("00000002-0000-0000-0000-000000000000"), "Manager", "0000000a-0000-0000-0000-000000000000" },
-                    { 7, null, null, null, null, true, null, null, null, 1, new Guid("00000002-0000-0000-0000-000000000000"), "Member", "0000000b-0000-0000-0000-000000000000" }
+                    { 2, null, null, null, null, true, null, null, null, 1, new Guid("00000001-0000-0000-0000-000000000000"), "Admin", "00000004-0000-0000-0000-000000000000" },
+                    { 3, null, null, null, null, true, null, null, null, 1, new Guid("00000001-0000-0000-0000-000000000000"), "Manager", "00000005-0000-0000-0000-000000000000" },
+                    { 4, null, null, null, null, true, null, null, null, 1, new Guid("00000001-0000-0000-0000-000000000000"), "Member", "00000006-0000-0000-0000-000000000000" },
+                    { 5, null, null, null, null, true, null, null, null, 1, new Guid("00000002-0000-0000-0000-000000000000"), "Admin", "00000007-0000-0000-0000-000000000000" },
+                    { 6, null, null, null, null, true, null, null, null, 1, new Guid("00000002-0000-0000-0000-000000000000"), "Manager", "00000008-0000-0000-0000-000000000000" },
+                    { 7, null, null, null, null, true, null, null, null, 1, new Guid("00000002-0000-0000-0000-000000000000"), "Member", "00000009-0000-0000-0000-000000000000" },
+                    { 8, null, null, null, null, true, null, null, null, 1, new Guid("00000011-0000-0000-0000-000000000000"), "Admin", "0000000a-0000-0000-0000-000000000000" },
+                    { 9, null, null, null, null, true, null, null, null, 1, new Guid("00000012-0000-0000-0000-000000000000"), "Admin", "0000000b-0000-0000-0000-000000000000" }
                 });
 
             migrationBuilder.CreateIndex(
@@ -506,11 +509,6 @@ namespace Main.Infrastructure.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
-                name: "IX_EmailOutboxMessages_TenantId",
-                table: "EmailOutboxMessages",
-                column: "TenantId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_TenantInvitations_TenantId",
                 table: "TenantInvitations",
                 column: "TenantId");
@@ -558,7 +556,7 @@ namespace Main.Infrastructure.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
-                name: "EmailOutboxMessages");
+                name: "EmailOutboxMessage");
 
             migrationBuilder.DropTable(
                 name: "TenantInvitations");
