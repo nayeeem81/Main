@@ -8,7 +8,14 @@
     <File Path="Dockerfile.worker" />
     <File Path="PublishCommandsHelp.txt" />
   </Folder>
-  <Folder Name="/docs/" />
+  <Folder Name="/docs/">
+    <File Path="docs/index.html" />
+    <File Path="docs/PublishCommandsHelp.txt" />
+    <File Path="docs/README.md" />
+    <File Path="docs/SECURITY.md" />
+    <File Path="docs/site.css" />
+    <File Path="docs/Technical-Program-Documentation.html" />
+  </Folder>
   <Folder Name="/nginx/">
     <File Path="nginx/nginx.conf" />
   </Folder>
