@@ -1,7 +1,186 @@
  
 <img width="1765" height="783" alt="tensor-lens-adjusted5" src="https://github.com/user-attachments/assets/f24c4262-3f22-49de-86a6-ef37ab839cfc" />
 
+Build, Publish & Deployment Runbook
 
+This document provides the complete, repeatable operational sequence to reset Docker to State Zero, initialize shared infrastructure, build and publish both certificate-provisioner and saas-stores, configure local DNS host mappings, and manage Day-2 container updates.
+
+Architecture & Container Map
+
+Your deployment splits responsibilities across two independent Compose projects connected via shared-platform-net:
+
+Compose Project	Container / Service Name	Role & Lifecycle
+certificate-provisioner
+	python-provisioner	Python 3.12 FastAPI service that generates Nginx server blocks and manages TLS/SSL certificates.
+saas-stores
+	sqlserver	SQL Server 2022 (IdentityDatabase, CloneTenantDatabase, LogDatabase) backed by saas-stores_sqldata.
+saas-stores
+	db-migrator	One-shot container that applies EF Core migrations and seeds initial tenant/identity data before exiting (service_completed_successfully).
+saas-stores
+	saas-dotnet-webapp	Multi-tenant ASP.NET Core web application resolving tenants by incoming Host header.
+saas-stores
+	saas-outbox-worker	Background worker (Dockerfile.worker) polling outbox tables and sending transactional emails via SMTP.
+saas-stores
+	saas-nginx	Reverse proxy (nginx:alpine) terminating SSL and routing traffic to saas-dotnet-webapp using tenant_nginx_conf and certbot_certs.
+
+Architecture & Container MapExport to Sheets
+
+Phase 0: Full Teardown to State Zero (Clean Reset)
+
+Goal: Completely destroy all running containers, named/local volumes, custom images, and networks so you can test or deploy a clean build from scratch.
+PowerShell Commands:
+powershell
+# 1. Tear down saas-stores (containers, Compose volumes, and built/pulled images)
+cd C:\VisualStudioPyProjects\multi-tenant-saas-stores\saas-stores
+docker compose down -v --rmi all
+
+# 2. Tear down certificate-provisioner (containers, volumes, and python:3.12-slim image)
+cd C:\VisualStudioPyProjects\multi-tenant-saas-stores\certificate-provisioner\certificate-provisioner
+docker compose down -v --rmi all
+
+# 3. Force-remove python-provisioner if started outside the nested Compose directory
+docker rm -f python-provisioner 2>$null
+docker rmi certificate-provisioner-python-provisioner:latest -f 2>$null
+
+# 4. Remove all external shared volumes, Compose data volumes, and the shared network
+docker volume rm tenant_nginx_conf certbot_certs certbot_webroot saas-stores_sqldata saas-stores_tenant_uploads -f
+docker network rm shared-platform-net
+
+# 5. Purge any remaining dangling build cache or unused layers
+docker system prune -a -f
+
+# 6. Verify State Zero (all three commands should return empty tables)
+docker ps -a
+docker images
+docker volume ls
+Use code with caution.
+Technical Breakdown:
+• down -v --rmi all: Stops containers, removes internal Compose-managed volumes (saas-stores_sqldata, saas-stores_tenant_uploads), and deletes both custom-built images and base images (nginx:alpine, mssql/server, python:3.12-slim).
+• Order of Operations: External volumes (tenant_nginx_conf, certbot_certs, certbot_webroot) and shared-platform-net can only be removed after every container referencing them is deleted.
+
+Phase 1: Initialize External Network & Shared Volumes
+
+Goal: Pre-create the external bridge network and persistent SSL/Nginx volumes required before starting either Compose stack.
+PowerShell Commands:
+powershell
+# 1. Locate Compose files if verifying folder paths
+Get-ChildItem -Path C:\VisualStudioPyProjects\multi-tenant-saas-stores -Recurse -Filter *compose* | Select-Object FullName
+
+# 2. Create the shared bridge network for container-to-container DNS resolution
+docker network create shared-platform-net
+
+# 3. Create external volumes shared between python-provisioner and saas-nginx
+docker volume create tenant_nginx_conf
+docker volume create certbot_certs
+docker volume create certbot_webroot
+Use code with caution.
+Technical Breakdown:
+• shared-platform-net: Enables Docker internal DNS so saas-dotnet-webapp can call http://python-provisioner and saas-nginx can proxy to http://saas-dotnet-webapp by container/service name.
+• tenant_nginx_conf, certbot_certs, certbot_webroot: Declared as external: true in Compose so certificates and dynamic Nginx domain configs survive application redeployments.
+
+Phase 2: Build, Publish & Boot Both Stacks
+
+Goal: Start the SSL/Nginx provisioner first, then build and launch the SQL Server, migration/seeding, .NET WebApp, Outbox Worker, and Nginx containers in dependency order.
+PowerShell Commands:
+powershell
+# 1. Build and start certificate-provisioner first
+cd C:\VisualStudioPyProjects\multi-tenant-saas-stores\certificate-provisioner\certificate-provisioner
+docker compose up -d --build
+
+# 2. Build and start saas-stores (SQL Server -> db-migrator -> WebApp -> Worker -> Nginx)
+cd C:\VisualStudioPyProjects\multi-tenant-saas-stores\saas-stores
+docker compose up -d --build
+Use code with caution.
+Technical Breakdown (Execution Pipeline):
+1. python-provisioner boots: Builds the Python 3.12 FastAPI service and mounts tenant_nginx_conf, certbot_certs, and certbot_webroot.
+2. sqlserver boots: Starts SQL Server 2022 and initializes saas-stores_sqldata.
+3. db-migrator runs & exits: Connects to sqlserver:1433, creates IdentityDatabase, CloneTenantDatabase, and LogDatabase, applies EF Core schemas, seeds default domains (finearts.local, lifestyles.local, tenant1.local, tenant2.local), and exits with code 0.
+4. saas-dotnet-webapp & saas-outbox-worker start: Wait for db-migrator (condition: service_completed_successfully), then start serving HTTP traffic and processing outbox emails.
+5. saas-nginx starts: Mounts tenant_nginx_conf and certbot_certs and binds ports 80/443.
+
+Phase 3: Reload Nginx & Verify Runtime Logs
+
+Goal: Ensure saas-nginx loads any newly generated tenant server blocks and confirm saas-dotnet-webapp started without DataProtection or database errors.
+PowerShell Commands:
+powershell
+# 1. Gracefully reload Nginx so it picks up freshly generated tenant SSL/routing configs
+docker exec saas-nginx nginx -s reload
+
+# 2. Inspect the last 25 log lines of the .NET web application
+docker logs saas-dotnet-webapp --tail 25
+Use code with caution.
+Technical Breakdown:
+• nginx -s reload: Reloads worker processes with zero dropped connections after python-provisioner writes .conf files into tenant_nginx_conf.
+• docker logs saas-dotnet-webapp: Confirms Kestrel is listening on its internal port, DataProtection keys are persisted properly, and EF Core connections are healthy.
+
+Phase 4: Local DNS Mapping (Windows 11 hosts Automation)
+
+Goal: Map seeded .local tenant domains to 127.0.0.1 (or your Ubuntu VM's bridged IP) so browsers send the exact Host header required for multi-tenant resolution.
+
+A. Map All Seeded Tenant Domains (Run PowerShell as Administrator)
+
+powershell
+$hostsPath = "$env:SystemRoot\System32\drivers\etc\hosts"
+$domains = @("finearts.local", "lifestyles.local", "tenant1.local", "tenant2.local")
+
+$content = Get-Content -Path $hostsPath -Raw
+
+foreach ($domain in $domains) {
+    if ($content -match "(?m)^\s*127\.0\.0\.1\s+.*\b$([regex]::Escape($domain))\b") {
+        Write-Host "[OK] Already mapped: $domain" -ForegroundColor Green
+    } else {
+        Add-Content -Path $hostsPath -Value "`r`n127.0.0.1 $domain"
+        Write-Host "[ADDED] Mapped 127.0.0.1 -> $domain" -ForegroundColor Cyan
+    }
+}
+
+# Flush Windows DNS resolver cache
+ipconfig /flushdns | Out-Null
+
+# Verify active .local entries
+Select-String -Path $hostsPath -Pattern "\.local"
+Use code with caution.
+
+B. Register a Single New Tenant Domain (myshop.local)
+
+powershell
+$newDomain = "myshop.local"
+$hostsPath = "$env:SystemRoot\System32\drivers\etc\hosts"
+
+if ((Get-Content $hostsPath -Raw) -notmatch "\b$([regex]::Escape($newDomain))\b") {
+    Add-Content -Path $hostsPath -Value "`r`n127.0.0.1 $newDomain"
+    ipconfig /flushdns | Out-Null
+    Write-Host "Added $newDomain" -ForegroundColor Green
+}
+Use code with caution.
+(Note: When targeting an external Ubuntu Linux VM instead of local Docker Desktop, replace 127.0.0.1 in the scripts above with the Ubuntu VM's IP address.)
+
+Phase 5: Day-2 Operations — Adding & Redeploying saas-outbox-worker
+
+Goal: Idempotently inject the outbox-worker service (Dockerfile.worker) into saas-stores\docker-compose.yml and deploy it without restarting sqlserver, saas-dotnet-webapp, or saas-nginx.
+PowerShell Script:
+powershell
+$composePath = "C:\VisualStudioPyProjects\multi-tenant-saas-stores\saas-stores\docker-compose.yml"
+$content = Get-Content -Path $composePath -Raw
+
+if ($content -notmatch "(?m)^\s*outbox-worker:") {
+    $workerBlock = @"
+  outbox-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+      args:
+        MCR_REGISTRY: "`${MCR_REGISTRY}"
+    image: saas-outbox-worker:latest
+    container_name: saas-outbox-worker
+    depends_on:
+      db-migrator:
+        condition: service_completed_successfully
+    environment:
+      ASPNETCORE_ENVIRONMENT: "`${ASPNETCORE_ENVIRONMENT:-Production}"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=`${TENANT_DB_NAME};User Id=sa;Password=`${SQL_PASSWORD};TrustServerCertificate=True;"
+      ConnectionStrings__IdentityAppConnection: "Server=sqlserver,1433;Database=`${IDENTITY_DB_NAME};User Id=sa;Password=`${SQL_PASSWORD};TrustServerCertificate=True;"
+Use code with caution.
 # Multi-Tenant SAAS Stores (ASP.NET Core MVC, .NET 8)
 
 [YouTube playlist](https://www.youtube.com/playlist?list=PLIK1B9HNGKX8) • [Code Fostering (GitHub Repository)](#code-fostering-github-repository) • [Author Note](#author-note)
