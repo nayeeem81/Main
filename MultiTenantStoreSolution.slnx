@@ -8,6 +8,7 @@
     <File Path="Dockerfile.worker" />
     <File Path="PublishCommandsHelp.txt" />
   </Folder>
+  <Folder Name="/docs/" />
   <Folder Name="/nginx/">
     <File Path="nginx/nginx.conf" />
   </Folder>
