@@ -118,6 +118,8 @@ services:
       SmtpSettings__SenderEmail: "${SMTP_SENDER_EMAIL}"
       SmtpSettings__Username: "${SMTP_USERNAME}"
       SmtpSettings__Password: "${SMTP_PASSWORD}"
+    volumes:
+      - ./logs/worker:/app/Logs
     restart: unless-stopped
     networks:
       - shared-platform-net
@@ -141,6 +143,8 @@ services:
       ConnectionStrings__TenantConnection: "Server=sqlserver,1433;Database=${TENANT_DB_NAME};User Id=sa;Password=${SQL_PASSWORD};TrustServerCertificate=True;"
       ConnectionStrings__LogConnection: "Server=sqlserver,1433;Database=${LOG_DB_NAME};User Id=sa;Password=${SQL_PASSWORD};TrustServerCertificate=True;"
       ConnectionStrings__LoggingDbConnection: "Server=sqlserver,1433;Database=${LOG_DB_NAME};User Id=sa;Password=${SQL_PASSWORD};TrustServerCertificate=True;"
+    volumes:
+      - ./logs/logging-api:/app/Logs
     restart: unless-stopped
     networks:
       - shared-platform-net

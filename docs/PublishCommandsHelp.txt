@@ -1,74 +1,54 @@
-# 1. Tear down saas-stores (containers, local volumes, and all images including nginx:alpine & mssql)
+################################################################################
+####################### CLI DBCONTEXT MIGRATION COMMANDS #######################
+################################################################################
+
+# Go to Solution root directory
 cd C:\VisualStudioPyProjects\multi-tenant-saas-stores\saas-stores
-docker compose down -v --rmi all
 
-# 2. Tear down certificate-provisioner (containers, volumes, and python:3.12-slim image)
-cd C:\VisualStudioPyProjects\multi-tenant-saas-stores\certificate-provisioner
-docker compose down -v --rmi all
+# Ensure dotnet-ef 8.0.11 is installed globally (safe to run even if already installed)
+dotnet tool install --global dotnet-ef --version 8.0.11
 
-# 3. Remove external shared volumes and network
-docker volume rm tenant_nginx_conf certbot_certs certbot_webroot -f
-docker network rm shared-platform-net
+# 1. IdentityAppDbContext migration
+dotnet ef migrations add InitialCreateIdentity1 `
+  --context Main.Infrastructure.DatabaseContext.IdentityAppDbContext `
+  --project Main.Infrastructure/Lib.Store.Data.Infrastructure.csproj `
+  --startup-project Main.WebAppCore/WebApp.SaasStore.csproj
 
-# 4. Clean up any remaining dangling build cache or unused images
-docker system prune -a -f
+# 2. TenantDbContext migration
+dotnet ef migrations add InitialCreateTenant1 `
+  --context Main.Infrastructure.DatabaseContext.TenantDbContext `
+  --project Main.Infrastructure/Lib.Store.Data.Infrastructure.csproj `
+  --startup-project Main.WebAppCore/WebApp.SaasStore.csproj
 
-################################################################################
-################################################################################
-################################################################################
-
-docker ps -a
-docker images
-docker volume ls
-
-################################################################################
-################################################################################
-################################################################################
-
-# 1. Stop and remove python-provisioner and its image
-cd C:\VisualStudioPyProjects\multi-tenant-saas-stores\certificate-provisioner
-docker compose down -v --rmi all
-
-# 2. Remove all remaining volumes (now unlocked) and the shared network
-docker volume rm tenant_nginx_conf certbot_certs certbot_webroot saas-stores_sqldata saas-stores_tenant_uploads -f
-docker network rm shared-platform-net
-
-# 3. Clean up build cache and any remaining images
-docker system prune -a -f
-
-################################################################################
-################################################################################
-################################################################################
-
-docker ps -a
-docker images
-docker volume ls
-
-################################################################################
-################################################################################
-################################################################################
-
-# 1. Force-stop and remove the python-provisioner container directly
-docker rm -f python-provisioner
-
-# 2. Remove the unlocked volumes, image, and shared network
-docker volume rm tenant_nginx_conf certbot_certs certbot_webroot -f
-docker rmi certificate-provisioner-python-provisioner:latest -f
-docker network rm shared-platform-net
-
-# 3. Clean up any remaining build cache
-docker system prune -a -f
-
-################################################################################
-################################################################################
-################################################################################
-
-docker ps -a
-docker images
-docker volume ls
+# 3. LogDbContext migration (creates EmailOutboxMessages & ExceptionLogs)
+dotnet ef migrations add InitialCreateLog1 `
+  --context Main.Infrastructure.DatabaseContext.LogDbContext `
+  --project Main.Infrastructure/Lib.Store.Data.Infrastructure.csproj `
+  --startup-project Main.WebAppCore/WebApp.SaasStore.csproj
 
 ################################################################################
 ############################# STATE ZERO IN DOCKER #############################
+################################################################################
+
+# 1. Stop and remove saas-stores stack (containers, local volumes, and images)
+cd C:\VisualStudioPyProjects\multi-tenant-saas-stores\saas-stores
+docker compose down -v --rmi all
+
+# 2. Stop and remove certificate-provisioner stack
+cd C:\VisualStudioPyProjects\multi-tenant-saas-stores\certificate-provisioner\certificate-provisioner
+docker compose down -v --rmi all
+
+# 3. Force-remove any remaining containers, external volumes, and network
+docker ps -aq | ForEach-Object { docker rm -f $_ }
+docker volume rm tenant_nginx_conf certbot_certs certbot_webroot saas-stores_sqlserver_data -f 2>$null
+docker network rm shared-platform-net 2>$null
+docker system prune -a -f
+
+# 4. Verify State Zero (all three outputs should be empty)
+docker ps -a
+docker images
+docker volume ls
+
 ################################################################################
 ############## FND DOCKER COMPOSE FILE PATHS TO RUN THE BUILD COMMANDS #########
 ################################################################################

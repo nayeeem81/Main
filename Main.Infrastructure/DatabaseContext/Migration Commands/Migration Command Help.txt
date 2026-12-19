@@ -1,12 +1,38 @@
+# Go to Solution root directory
+cd C:\VisualStudioPyProjects\multi-tenant-saas-stores\saas-stores
 
+# Ensure dotnet-ef 8.0.11 is installed globally (safe to run even if already installed)
+dotnet tool install --global dotnet-ef --version 8.0.11
+
+# 1. IdentityAppDbContext migration
+dotnet ef migrations add InitialCreateIdentity1 `
+  --context Main.Infrastructure.DatabaseContext.IdentityAppDbContext `
+  --project Main.Infrastructure/Lib.Store.Data.Infrastructure.csproj `
+  --startup-project Main.WebAppCore/WebApp.SaasStore.csproj
+
+# 2. TenantDbContext migration
+dotnet ef migrations add InitialCreateTenant1 `
+  --context Main.Infrastructure.DatabaseContext.TenantDbContext `
+  --project Main.Infrastructure/Lib.Store.Data.Infrastructure.csproj `
+  --startup-project Main.WebAppCore/WebApp.SaasStore.csproj
+
+# 3. LogDbContext migration (creates EmailOutboxMessages & ExceptionLogs)
+dotnet ef migrations add InitialCreateLog1 `
+  --context Main.Infrastructure.DatabaseContext.LogDbContext `
+  --project Main.Infrastructure/Lib.Store.Data.Infrastructure.csproj `
+  --startup-project Main.WebAppCore/WebApp.SaasStore.csproj
+
+
+
+
+
+# Package Manager Console Commands (PMC) for migrations:
 Add-Migration InitialCreateIdentity1 -Context Main.Infrastructure.DatabaseContext.IdentityAppDbContext  -Project Lib.Store.Data.Infrastructure
 Add-Migration InitialCreateTenant1 -Context Main.Infrastructure.DatabaseContext.TenantDbContext  -Project Lib.Store.Data.Infrastructure
 Add-Migration InitialCreateLog1 -Context Main.Infrastructure.DatabaseContext.LogDbContext  -Project Lib.Store.Data.Infrastructure
 
 Update-Database -Context Main.Infrastructure.DatabaseContext.IdentityAppDbContext
-
 Update-Database -Context Main.Infrastructure.DatabaseContext.TenantDbContext
-
 Update-Database -Context Main.Infrastructure.DatabaseContext.LogDbContext
 
 
