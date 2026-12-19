@@ -117,15 +117,6 @@ public class IdentityAppDbContext: IdentityDbContext<ApplicationUser>
             .HasDefaultValue (InvitationStatus.Pending)
             .HasSentinel (( InvitationStatus ) ( -1 ));
 
-        _ = builder.Entity<EmailOutboxMessage> (static entity =>
-            {
-                _ = entity.HasKey (t => t.Id);
-                _ = entity.Property (t => t.ReceiverEmail).IsRequired ();
-                _ = entity.Property (t => t.Subject).IsRequired ();
-                _ = entity.Property (t => t.Body).IsRequired ();
-                _ = entity.Property (t => t.CreatedOnUtc).IsRequired ();
-                _ = entity.Property (t => t.RetryCount).IsRequired ();
-            });
 
         _ = builder.Entity<UserRefreshToken> (entity =>
             {
@@ -163,10 +154,10 @@ public class IdentityAppDbContext: IdentityDbContext<ApplicationUser>
         Guid IdentityRoleId2 = guidArray[3];
         IdentityRolesSeed (builder,IdentityRoleId1,IdentityRoleId2);
 
-        //Guid ThemeId1 = guidArray[16];
-        //Guid ThemeId2 = guidArray[17];
-        //Tenant1ThemeSeed (builder,ThemeId1,TenantId1);
-        //Tenant2ThemeSeed (builder,ThemeId2,TenantId2);
+        Guid ThemeId1 = guidArray[16];
+        Guid ThemeId2 = guidArray[17];
+        Tenant1ThemeSeed (builder,ThemeId1,TenantId1);
+        Tenant2ThemeSeed (builder,ThemeId2,TenantId2);
 
         Guid UserIdGlobal1 = guidArray[4];
         var adminGlobalEmail = "admin@system.com";

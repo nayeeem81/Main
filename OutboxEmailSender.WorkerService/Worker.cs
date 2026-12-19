@@ -1,6 +1,6 @@
 using MailKit.Net.Smtp;
 using Main.Infrastructure.DatabaseContext;
-using Main.Model.Identity;
+using Main.Model.Log;
 using Microsoft.EntityFrameworkCore;
 using MimeKit;
 
@@ -11,7 +11,7 @@ public class Worker: BackgroundService
     private readonly ILogger<Worker> _logger;
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly IConfiguration _configuration;
-    private readonly TimeSpan _checkInterval = TimeSpan.FromSeconds(30); // Runs every 30 seconds
+    private readonly TimeSpan _checkInterval = TimeSpan.FromSeconds(30);
 
     public Worker (ILogger<Worker> logger,IServiceScopeFactory scopeFactory,IConfiguration configuration)
     {
@@ -28,14 +28,13 @@ public class Worker: BackgroundService
 
             try
             {
-                // Create a temporary scope to use the Scoped DbContext safely
-                using var scope = _scopeFactory.CreateScope ();
+                using var scope = _scopeFactory.CreateScope();
                 var dbContext = scope.ServiceProvider.GetRequiredService<LogDbContext>();
 
-                // 1. EF Core Query: Get unsent emails
+                // 1. Get unsent emails that haven't exceeded 3 retries
                 var pendingEmails = await dbContext.EmailOutboxMessages
-                        .Where(e => e.ProcessedOnUtc == null)
-                        .ToListAsync(stoppingToken);
+                    .Where(e => e.ProcessedOnUtc == null && (e.RetryCount ?? 0) < 3)
+                    .ToListAsync(stoppingToken);
 
                 if ( pendingEmails.Any () )
                 {
@@ -43,14 +42,20 @@ public class Worker: BackgroundService
 
                     foreach ( var email in pendingEmails )
                     {
-                        // 2. Send the Email
-                        await SendSmtpEmailAsync (email);
+                        var (success,error) = await SendSmtpEmailAsync (email);
 
-                        // 3. Update database record status
-                        email.ProcessedOnUtc = DateTime.UtcNow;
+                        if ( success )
+                        {
+                            email.ProcessedOnUtc = DateTime.UtcNow;
+                            email.Error = null;
+                        }
+                        else
+                        {
+                            email.RetryCount = ( email.RetryCount ?? 0 ) + 1;
+                            email.Error = error;
+                        }
                     }
 
-                    // Save all updates to the database
                     _ = await dbContext.SaveChangesAsync (stoppingToken);
                 }
             }
@@ -59,12 +64,11 @@ public class Worker: BackgroundService
                 _logger.LogError (ex,"An error occurred while processing emails.");
             }
 
-            // Wait for the next interval before running again
             await Task.Delay (_checkInterval,stoppingToken);
         }
     }
 
-    private async Task SendSmtpEmailAsync (EmailOutboxMessage email)
+    private async Task<(bool Success,string? Error)> SendSmtpEmailAsync (EmailOutboxMessage email)
     {
         var smtpSection = _configuration.GetSection("SmtpSettings");
         var message = new MimeMessage();
@@ -72,94 +76,91 @@ public class Worker: BackgroundService
         var senderName = smtpSection["SenderName"] ?? string.Empty;
         var senderEmail = smtpSection["SenderEmail"];
 
-        if (string.IsNullOrWhiteSpace(senderEmail))
+        if ( string.IsNullOrWhiteSpace (senderEmail) )
         {
-            _logger.LogWarning("SMTP SenderEmail missing in configuration. Skipping email send for recipient '{recipient}'", email.ReceiverEmail);
-            return;
+            var err = "SMTP SenderEmail missing in configuration.";
+            _logger.LogWarning ("{err} Skipping email send for recipient '{recipient}'",err,email.ReceiverEmail);
+            return (false,err);
         }
 
-        message.From.Add(new MailboxAddress(senderName, senderEmail));
+        message.From.Add (new MailboxAddress (senderName,senderEmail));
 
         var recipientEmail = email.ReceiverEmail?.ToString();
-        if (string.IsNullOrWhiteSpace(recipientEmail))
+        if ( string.IsNullOrWhiteSpace (recipientEmail) )
         {
-            _logger.LogWarning("Recipient email missing for Outbox message. Skipping.");
-            return;
+            var err = "Recipient email missing for Outbox message.";
+            _logger.LogWarning ("{err} Skipping.",err);
+            return (false,err);
         }
 
-        message.To.Add(new MailboxAddress("Store User", recipientEmail));
-
-        message.Subject = email.Subject?.ToString() ?? string.Empty;
-
-        var body  = email.Body?.ToString() ?? string.Empty;
-
+        message.To.Add (new MailboxAddress ("Store User",recipientEmail));
+        message.Subject = email.Subject?.ToString () ?? string.Empty;
         message.Body = new TextPart ("html")
         {
-            Text = body
+            Text = email.Body?.ToString () ?? string.Empty
         };
+
+        var server = smtpSection["Server"];
+        if ( string.IsNullOrWhiteSpace (server) )
+        {
+            var err = "SMTP Server missing in configuration.";
+            _logger.LogWarning ("{err} Skipping email send for recipient '{recipient}'",err,email.ReceiverEmail);
+            return (false,err);
+        }
+
+        var portStr = smtpSection["Port"] ?? string.Empty;
+        if ( !int.TryParse (portStr,out var port) )
+        {
+            _logger.LogWarning ("SMTP Port is missing or invalid in configuration. Using default port 587.");
+            port = 587;
+        }
 
         using var client = new SmtpClient();
 
-        // Validate SMTP host and port before calling ConnectAsync to avoid CS8604
-        var server = smtpSection["Server"];
-        if (string.IsNullOrWhiteSpace(server))
-        {
-            _logger.LogWarning("SMTP Server missing in configuration. Skipping email send for recipient '{recipient}'", email.ReceiverEmail);
-            return;
-        }
-
-        // Ensure port string is non-null before parsing
-        var portStr = smtpSection["Port"] ?? string.Empty;
-        if (!int.TryParse(portStr, out var port))
-        {
-            _logger.LogWarning("SMTP Port is missing or invalid in configuration. Using default port 25.");
-            port = 25;
-        }
-
         try
         {
-            await client.ConnectAsync(server, port, MailKit.Security.SecureSocketOptions.StartTls);
+            await client.ConnectAsync (server,port,MailKit.Security.SecureSocketOptions.StartTls);
         }
-        catch (Exception ex)
+        catch ( Exception ex )
         {
-            _logger.LogError(ex, "Failed to connect to SMTP server '{server}'", server);
-            return;
+            _logger.LogError (ex,"Failed to connect to SMTP server '{server}'",server);
+            return (false,$"SMTP connect failed: {ex.Message}");
         }
 
         var username = smtpSection["Username"];
         var password = smtpSection["Password"];
 
-        // Only authenticate when both username and password are present (non-null/non-whitespace)
-        if (!string.IsNullOrWhiteSpace(username) && !string.IsNullOrWhiteSpace(password))
+        if ( !string.IsNullOrWhiteSpace (username) && !string.IsNullOrWhiteSpace (password) )
         {
-            // Use local non-null asserted variables so the compiler knows values are non-null here.
-            var nonNullUsername = username!;
-            var nonNullPassword = password!;
-
             try
             {
-                await client.AuthenticateAsync(nonNullUsername, nonNullPassword);
+                await client.AuthenticateAsync (username,password);
             }
-            catch (Exception ex)
+            catch ( Exception ex )
             {
-                _logger.LogError(ex, "SMTP authentication failed for user '{user}'", username);
-                await client.DisconnectAsync(true);
-                return;
+                _logger.LogError (ex,"SMTP authentication failed for user '{user}'",username);
+                await client.DisconnectAsync (true);
+                return (false,$"SMTP auth failed: {ex.Message}");
             }
         }
 
         try
         {
-            _ = await client.SendAsync(message);
-            _logger.LogInformation("Email sent successfully to {recipient}", email.ReceiverEmail);
+            _ = await client.SendAsync (message);
+            _logger.LogInformation ("Email sent successfully to {recipient}",email.ReceiverEmail);
+            return (true,null);
         }
-        catch (Exception ex)
+        catch ( Exception ex )
         {
-            _logger.LogError(ex, "Failed to send email to '{recipient}'", recipientEmail);
+            _logger.LogError (ex,"Failed to send email to '{recipient}'",recipientEmail);
+            return (false,$"SMTP send failed: {ex.Message}");
         }
         finally
         {
-            await client.DisconnectAsync(true);
+            if ( client.IsConnected )
+            {
+                await client.DisconnectAsync (true);
+            }
         }
     }
 }

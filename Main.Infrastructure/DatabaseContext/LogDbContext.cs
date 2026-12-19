@@ -1,6 +1,5 @@
 ﻿using Main.Common.Models;
 using Main.Model.Base;
-using Main.Model.Identity;
 using Main.Model.Log;
 using Microsoft.EntityFrameworkCore;
 using System.Data;
@@ -36,11 +35,27 @@ public class LogDbContext: DbContext
     protected override void OnModelCreating (ModelBuilder builder)
     {
         base.OnModelCreating (builder);
+
+        _ = builder.Entity<EmailOutboxMessage> (static entity =>
+        {
+            _ = entity.HasKey (t => t.Id);
+            _ = entity.Property (t => t.ReceiverEmail).IsRequired ();
+            _ = entity.Property (t => t.Subject).IsRequired ();
+            _ = entity.Property (t => t.Body).IsRequired ();
+            _ = entity.Property (t => t.CreatedOnUtc).IsRequired ();
+            _ = entity.Property (t => t.RetryCount).IsRequired ();
+        });
+
     }
 
     private void ApplyBaseMetaData ()
     {
-        Guid ResolvedTenantId = _tenantSetter.CurrentTenant.ResolvedTenantId;
+        if ( _tenantSetter == null )
+        {
+            return;
+        }
+
+        Guid resolvedTenantId = _tenantSetter.CurrentTenant?.ResolvedTenantId ?? Guid.Empty;
 
         BaseDataModel createDataModel = _tenantSetter.CreateMetaData;
         BaseDataModel updateDataModel = _tenantSetter.UpdateMetaData;
@@ -48,30 +63,36 @@ public class LogDbContext: DbContext
 
         var entries = ChangeTracker.Entries()
         .Where(e =>
-               e.State == EntityState.Added
-               || e.State == EntityState.Modified
-               || e.State == EntityState.Deleted).ToArray();
+            e.State == EntityState.Added
+            || e.State == EntityState.Modified
+            || e.State == EntityState.Deleted)
+        .ToArray();
 
         foreach ( var entry in entries )
         {
-            var tenantEntity = (IMustHaveTenant) entry.Entity;
-            tenantEntity.MyTenantId = ResolvedTenantId;
+            if ( entry.Entity is IMustHaveTenant tenantEntity )
+            {
+                if ( resolvedTenantId != Guid.Empty )
+                {
+                    tenantEntity.MyTenantId = resolvedTenantId;
+                }
 
-            if ( entry.State == EntityState.Added )
-            {
-                tenantEntity.CreateParameters (createDataModel);
+                if ( entry.State == EntityState.Added )
+                {
+                    tenantEntity.CreateParameters (createDataModel);
+                }
+                else if ( entry.State == EntityState.Deleted )
+                {
+                    tenantEntity.DeleteParameters (deleteDataModel);
+                }
+                else if ( entry.State == EntityState.Modified )
+                {
+                    tenantEntity.ModifyParameters (updateDataModel);
+                }
             }
-            else if ( entry.State == EntityState.Deleted )
-            {
-                tenantEntity.DeleteParameters (deleteDataModel);
-            }
-            else if ( entry.State == EntityState.Modified )
-            {
-                tenantEntity.ModifyParameters (updateDataModel);
-            }
-
         }
     }
+
 
     public override int SaveChanges (bool acceptAllChangesOnSuccess)
     {

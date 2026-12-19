@@ -1,7 +1,7 @@
 ﻿using Main.Model.Base;
 using System.ComponentModel.DataAnnotations;
 
-namespace Main.Model.Identity;
+namespace Main.Model.Log;
 
 public class EmailOutboxMessage: BaseEntity
 {

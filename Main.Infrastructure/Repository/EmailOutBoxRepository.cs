@@ -1,6 +1,6 @@
 ﻿using Main.Infrastructure.DatabaseContext;
 using Main.IRepository;
-using Main.Model.Identity;
+using Main.Model.Log;
 
 namespace Main.Repository;
 
